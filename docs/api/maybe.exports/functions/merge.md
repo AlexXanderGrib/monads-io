@@ -10,7 +10,7 @@
 
 > **merge**\<`V1`\>(`values`): [`Maybe`](../type-aliases/Maybe.md)\<\[`V1`\]\>
 
-Defined in: [maybe.ts:363](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L363)
+Defined in: [maybe.ts:431](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L431)
 
 ### Type Parameters
 
@@ -32,7 +32,7 @@ Defined in: [maybe.ts:363](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **merge**\<`V1`, `V2`\>(`values`): [`Maybe`](../type-aliases/Maybe.md)\<\[`V1`, `V2`\]\>
 
-Defined in: [maybe.ts:364](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L364)
+Defined in: [maybe.ts:432](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L432)
 
 ### Type Parameters
 
@@ -58,7 +58,7 @@ Defined in: [maybe.ts:364](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **merge**\<`V1`, `V2`, `V3`\>(`values`): [`Maybe`](../type-aliases/Maybe.md)\<\[`V1`, `V2`, `V3`\]\>
 
-Defined in: [maybe.ts:365](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L365)
+Defined in: [maybe.ts:433](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L433)
 
 ### Type Parameters
 
@@ -88,7 +88,7 @@ Defined in: [maybe.ts:365](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **merge**\<`V1`, `V2`, `V3`, `V4`\>(`values`): [`Maybe`](../type-aliases/Maybe.md)\<\[`V1`, `V2`, `V3`, `V4`\]\>
 
-Defined in: [maybe.ts:368](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L368)
+Defined in: [maybe.ts:436](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L436)
 
 ### Type Parameters
 
@@ -122,7 +122,7 @@ Defined in: [maybe.ts:368](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **merge**\<`V1`, `V2`, `V3`, `V4`, `V5`\>(`values`): [`Maybe`](../type-aliases/Maybe.md)\<\[`V1`, `V2`, `V3`, `V4`, `V5`\]\>
 
-Defined in: [maybe.ts:371](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L371)
+Defined in: [maybe.ts:439](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L439)
 
 ### Type Parameters
 
@@ -160,7 +160,7 @@ Defined in: [maybe.ts:371](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **merge**\<`V1`, `V2`, `V3`, `V4`, `V5`, `V6`\>(`values`): [`Maybe`](../type-aliases/Maybe.md)\<\[`V1`, `V2`, `V3`, `V4`, `V5`, `V6`\]\>
 
-Defined in: [maybe.ts:374](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L374)
+Defined in: [maybe.ts:442](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L442)
 
 ### Type Parameters
 
@@ -202,7 +202,7 @@ Defined in: [maybe.ts:374](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **merge**\<`T`\>(`values`): [`Maybe`](../type-aliases/Maybe.md)\<`T`[]\>
 
-Defined in: [maybe.ts:377](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L377)
+Defined in: [maybe.ts:445](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L445)
 
 ### Type Parameters
 

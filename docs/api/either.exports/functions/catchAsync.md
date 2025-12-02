@@ -8,7 +8,7 @@
 
 > **catchAsync**\<`L`, `R`\>(`method`, `mapCaught?`): `Promise`\<[`Either`](../type-aliases/Either.md)\<`L`, `R`\>\>
 
-Defined in: [either.ts:744](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L744)
+Defined in: [either.ts:821](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L821)
 
 ## Type Parameters
 
@@ -24,7 +24,7 @@ Defined in: [either.ts:744](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 ### method
 
-`Promise`\<[`Either`](../type-aliases/Either.md)\<`L`, `R`\>\> | () => [`MaybePromiseLike`](../../types/type-aliases/MaybePromiseLike.md)\<[`Either`](../type-aliases/Either.md)\<`L`, `R`\>\>
+`PromiseLike`\<[`Either`](../type-aliases/Either.md)\<`L`, `R`\>\> | () => [`MaybePromiseLike`](../../types/type-aliases/MaybePromiseLike.md)\<[`Either`](../type-aliases/Either.md)\<`L`, `R`\>\>
 
 ### mapCaught?
 

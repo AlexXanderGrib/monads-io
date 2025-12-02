@@ -6,7 +6,7 @@
 
 # Class: Right\<L, R\>
 
-Defined in: [either.ts:399](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L399)
+Defined in: [either.ts:468](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L468)
 
 ## Extends
 
@@ -32,7 +32,7 @@ Defined in: [either.ts:399](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > `private` **new Right**\<`L`, `R`\>(`right`): `Right`\<`L`, `R`\>
 
-Defined in: [either.ts:454](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L454)
+Defined in: [either.ts:531](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L531)
 
 #### Parameters
 
@@ -54,7 +54,7 @@ Defined in: [either.ts:454](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > `readonly` **right**: `R`
 
-Defined in: [either.ts:414](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L414)
+Defined in: [either.ts:483](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L483)
 
 #### Deprecated
 
@@ -80,7 +80,7 @@ Right
 
 > **get** **\[toStringTag\]**(): [`Right`](../../enumerations/EitherType.md#right)
 
-Defined in: [either.ts:416](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L416)
+Defined in: [either.ts:485](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L485)
 
 ##### Returns
 
@@ -94,7 +94,7 @@ Defined in: [either.ts:416](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **get** **name**(): `"Either"`
 
-Defined in: [either.ts:420](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L420)
+Defined in: [either.ts:489](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L489)
 
 ##### Returns
 
@@ -112,7 +112,7 @@ Defined in: [either.ts:420](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **get** **type**(): [`Right`](../../enumerations/EitherType.md#right)
 
-Defined in: [either.ts:424](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L424)
+Defined in: [either.ts:493](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L493)
 
 ##### Returns
 
@@ -128,7 +128,7 @@ Defined in: [either.ts:424](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **any**\<`T`\>(`this`): `T`
 
-Defined in: [either.ts:313](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L313)
+Defined in: [either.ts:374](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L374)
 
 #### Type Parameters
 
@@ -158,7 +158,7 @@ Defined in: [either.ts:313](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`L`, `B`\>
 
-Defined in: [either.ts:130](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L130)
+Defined in: [either.ts:107](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L107)
 
 ##### Type Parameters
 
@@ -200,7 +200,7 @@ Defined in: [either.ts:130](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `map`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`L`, `B`\>
 
-Defined in: [either.ts:135](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L135)
+Defined in: [either.ts:112](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L112)
 
 ##### Type Parameters
 
@@ -246,7 +246,7 @@ Defined in: [either.ts:135](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **asyncApply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): `Promise`\<[`Either`](../../type-aliases/Either.md)\<`L`, `B`\>\>
 
-Defined in: [either.ts:160](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L160)
+Defined in: [either.ts:137](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L137)
 
 ##### Type Parameters
 
@@ -288,7 +288,7 @@ Defined in: [either.ts:160](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **asyncApply**\<`A`, `B`, `P`\>(`this`, `map`, ...`parameters`): `Promise`\<[`Either`](../../type-aliases/Either.md)\<`L`, `B`\>\>
 
-Defined in: [either.ts:165](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L165)
+Defined in: [either.ts:142](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L142)
 
 ##### Type Parameters
 
@@ -332,7 +332,7 @@ Defined in: [either.ts:165](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **asyncChain**\<`A`, `B`, `P`\>(`map`, ...`parameters`): `Promise`\<[`Either`](../../type-aliases/Either.md)\<`L` \| `A`, `B`\>\>
 
-Defined in: [either.ts:214](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L214)
+Defined in: [either.ts:185](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L185)
 
 #### Type Parameters
 
@@ -372,7 +372,7 @@ Defined in: [either.ts:214](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **asyncMap**\<`A`, `B`, `P`\>(`map`, ...`parameters`): `Promise`\<[`Either`](../../type-aliases/Either.md)\<`L` \| `A`, `B`\>\>
 
-Defined in: [either.ts:222](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L222)
+Defined in: [either.ts:94](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L94)
 
 #### Type Parameters
 
@@ -408,11 +408,43 @@ Defined in: [either.ts:222](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 ***
 
+### asyncTap()
+
+> **asyncTap**\<`P`\>(`callback`, ...`parameters`): `Promise`\<[`Either`](../../type-aliases/Either.md)\<`L`, `R`\>\>
+
+Defined in: [either.ts:234](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L234)
+
+#### Type Parameters
+
+##### P
+
+`P` *extends* [`AnyParameters`](../../../types/type-aliases/AnyParameters.md)
+
+#### Parameters
+
+##### callback
+
+[`Mapper`](../../../types/type-aliases/Mapper.md)\<`R`, [`MaybePromiseLike`](../../../types/type-aliases/MaybePromiseLike.md)\<`void`\>, `P`\>
+
+##### parameters
+
+...`P`
+
+#### Returns
+
+`Promise`\<[`Either`](../../type-aliases/Either.md)\<`L`, `R`\>\>
+
+#### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`asyncTap`](EitherConstructor.md#asynctap)
+
+***
+
 ### await()
 
 > **await**\<`T`\>(`this`): `Promise`\<[`Either`](../../type-aliases/Either.md)\<`L`, `T`\>\>
 
-Defined in: [either.ts:228](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L228)
+Defined in: [either.ts:193](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L193)
 
 #### Type Parameters
 
@@ -440,7 +472,7 @@ Defined in: [either.ts:228](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **biMap**\<`A`, `B`\>(`mapLeft`, `mapRight`): [`Either`](../../type-aliases/Either.md)\<`A`, `B`\>
 
-Defined in: [either.ts:210](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L210)
+Defined in: [either.ts:90](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L90)
 
 #### Type Parameters
 
@@ -476,7 +508,7 @@ Defined in: [either.ts:210](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **chain**\<`A`, `B`, `P`\>(`map`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`L` \| `A`, `B`\>
 
-Defined in: [either.ts:196](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L196)
+Defined in: [either.ts:171](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L171)
 
 #### Type Parameters
 
@@ -516,7 +548,7 @@ Defined in: [either.ts:196](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **chainLeft**\<`A`, `B`, `P`\>(`map`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`A`, `R` \| `B`\>
 
-Defined in: [either.ts:203](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L203)
+Defined in: [either.ts:178](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L178)
 
 #### Type Parameters
 
@@ -556,7 +588,7 @@ Defined in: [either.ts:203](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **default**(`value`): [`Either`](../../type-aliases/Either.md)\<`L`, `R`\>
 
-Defined in: [either.ts:255](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L255)
+Defined in: [either.ts:206](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L206)
 
 #### Parameters
 
@@ -578,7 +610,7 @@ Defined in: [either.ts:255](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **fold**\<`A`, `B`\>(`mapLeft`, `mapRight`): `A` \| `B`
 
-Defined in: [either.ts:242](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L242)
+Defined in: [either.ts:295](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L295)
 
 #### Type Parameters
 
@@ -614,11 +646,23 @@ Defined in: [either.ts:242](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 ***
 
+### getError()
+
+> **getError**(): `undefined`
+
+Defined in: [either.ts:509](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L509)
+
+#### Returns
+
+`undefined`
+
+***
+
 ### getLeft()
 
 > **getLeft**(): `undefined`
 
-Defined in: [either.ts:432](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L432)
+Defined in: [either.ts:505](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L505)
 
 #### Returns
 
@@ -630,11 +674,73 @@ Defined in: [either.ts:432](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **getRight**(): `R`
 
-Defined in: [either.ts:428](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L428)
+Defined in: [either.ts:497](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L497)
 
 #### Returns
 
 `R`
+
+***
+
+### getValue()
+
+> **getValue**(): `R`
+
+Defined in: [either.ts:501](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L501)
+
+#### Returns
+
+`R`
+
+***
+
+### isError()
+
+#### Call Signature
+
+> **isError**\<`T`\>(`predicate`): `this is Left<T, R>`
+
+Defined in: [either.ts:268](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L268)
+
+##### Type Parameters
+
+###### T
+
+`T`
+
+##### Parameters
+
+###### predicate
+
+(`left`) => `left is T`
+
+##### Returns
+
+`this is Left<T, R>`
+
+##### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`isError`](EitherConstructor.md#iserror)
+
+#### Call Signature
+
+> **isError**(`predicate?`): `this is Left<L, R>`
+
+Defined in: [either.ts:269](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L269)
+
+##### Parameters
+
+###### predicate?
+
+(`left`) => `boolean`
+
+##### Returns
+
+`this is Left<L, R>`
+
+##### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`isError`](EitherConstructor.md#iserror)
 
 ***
 
@@ -644,7 +750,7 @@ Defined in: [either.ts:428](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **isLeft**\<`T`\>(`predicate`): `this is Left<T, R>`
 
-Defined in: [either.ts:83](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L83)
+Defined in: [either.ts:262](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L262)
 
 ##### Type Parameters
 
@@ -670,7 +776,7 @@ Defined in: [either.ts:83](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **isLeft**(`predicate?`): `this is Left<L, R>`
 
-Defined in: [either.ts:84](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L84)
+Defined in: [either.ts:263](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L263)
 
 ##### Parameters
 
@@ -688,13 +794,63 @@ Defined in: [either.ts:84](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 ***
 
+### isOk()
+
+#### Call Signature
+
+> **isOk**\<`T`\>(`predicate?`): `this is Right<L, T>`
+
+Defined in: [either.ts:282](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L282)
+
+##### Type Parameters
+
+###### T
+
+`T`
+
+##### Parameters
+
+###### predicate?
+
+(`right`) => `right is T`
+
+##### Returns
+
+`this is Right<L, T>`
+
+##### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`isOk`](EitherConstructor.md#isok)
+
+#### Call Signature
+
+> **isOk**(`predicate?`): `this is Right<L, R>`
+
+Defined in: [either.ts:283](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L283)
+
+##### Parameters
+
+###### predicate?
+
+(`right`) => `boolean`
+
+##### Returns
+
+`this is Right<L, R>`
+
+##### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`isOk`](EitherConstructor.md#isok)
+
+***
+
 ### isRight()
 
 #### Call Signature
 
 > **isRight**\<`T`\>(`predicate?`): `this is Right<L, T>`
 
-Defined in: [either.ts:89](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L89)
+Defined in: [either.ts:274](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L274)
 
 ##### Type Parameters
 
@@ -720,7 +876,7 @@ Defined in: [either.ts:89](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **isRight**(`predicate?`): `this is Right<L, R>`
 
-Defined in: [either.ts:92](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L92)
+Defined in: [either.ts:277](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L277)
 
 ##### Parameters
 
@@ -742,7 +898,7 @@ Defined in: [either.ts:92](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **join**\<`L1`, `L2`, `R`\>(`this`): [`Either`](../../type-aliases/Either.md)\<`L1` \| `L2`, `R`\>
 
-Defined in: [either.ts:105](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L105)
+Defined in: [either.ts:200](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L200)
 
 #### Type Parameters
 
@@ -778,7 +934,7 @@ Defined in: [either.ts:105](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **map**\<`T`, `P`\>(`map`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`L`, `T`\>
 
-Defined in: [either.ts:116](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L116)
+Defined in: [either.ts:76](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L76)
 
 #### Type Parameters
 
@@ -814,7 +970,7 @@ Defined in: [either.ts:116](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mapLeft**\<`T`, `P`\>(`map`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`T`, `R`\>
 
-Defined in: [either.ts:109](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L109)
+Defined in: [either.ts:69](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L69)
 
 #### Type Parameters
 
@@ -850,7 +1006,7 @@ Defined in: [either.ts:109](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mapRight**\<`T`, `P`\>(`map`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`L`, `T`\>
 
-Defined in: [either.ts:123](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L123)
+Defined in: [either.ts:83](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L83)
 
 #### Type Parameters
 
@@ -882,11 +1038,49 @@ Defined in: [either.ts:123](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 ***
 
+### match()
+
+> **match**\<`A`, `B`\>(`matcher`): `A` \| `B`
+
+Defined in: [either.ts:308](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L308)
+
+#### Type Parameters
+
+##### A
+
+`A`
+
+##### B
+
+`B`
+
+#### Parameters
+
+##### matcher
+
+###### left
+
+(`left`) => `A`
+
+###### right
+
+(`value`) => `B`
+
+#### Returns
+
+`A` \| `B`
+
+#### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`match`](EitherConstructor.md#match)
+
+***
+
 ### move()
 
 > **move**\<`T`\>(): `Right`\<`T`, `R`\>
 
-Defined in: [either.ts:450](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L450)
+Defined in: [either.ts:527](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L527)
 
 Should be used instead of
 ```js
@@ -917,7 +1111,7 @@ return result.move()
 
 > **or**(`x`): [`Either`](../../type-aliases/Either.md)\<`L`, `R`\>
 
-Defined in: [either.ts:259](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L259)
+Defined in: [either.ts:210](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L210)
 
 #### Parameters
 
@@ -939,7 +1133,7 @@ Defined in: [either.ts:259](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **orAsync**(`factory`): `Promise`\<[`Either`](../../type-aliases/Either.md)\<`L`, `R`\>\>
 
-Defined in: [either.ts:267](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L267)
+Defined in: [either.ts:218](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L218)
 
 #### Parameters
 
@@ -961,7 +1155,7 @@ Defined in: [either.ts:267](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **orLazy**(`factory`): [`Either`](../../type-aliases/Either.md)\<`L`, `R`\>
 
-Defined in: [either.ts:263](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L263)
+Defined in: [either.ts:214](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L214)
 
 #### Parameters
 
@@ -983,7 +1177,7 @@ Defined in: [either.ts:263](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **pipe**\<`T`, `P`\>(`pipe`, ...`parameters`): `T`
 
-Defined in: [either.ts:76](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L76)
+Defined in: [either.ts:253](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L253)
 
 #### Type Parameters
 
@@ -1019,7 +1213,7 @@ Defined in: [either.ts:76](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **promise**(): `Promise`\<`R`\>
 
-Defined in: [either.ts:289](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L289)
+Defined in: [either.ts:350](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L350)
 
 #### Returns
 
@@ -1031,11 +1225,33 @@ Defined in: [either.ts:289](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 ***
 
+### pure()
+
+> **pure**(`value`): [`Either`](../../type-aliases/Either.md)\<`L`, `R`\>
+
+Defined in: [either.ts:103](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L103)
+
+#### Parameters
+
+##### value
+
+`R`
+
+#### Returns
+
+[`Either`](../../type-aliases/Either.md)\<`L`, `R`\>
+
+#### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`pure`](EitherConstructor.md#pure)
+
+***
+
 ### swap()
 
 > **swap**(): [`Either`](../../type-aliases/Either.md)\<`R`, `L`\>
 
-Defined in: [either.ts:192](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L192)
+Defined in: [either.ts:346](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L346)
 
 #### Returns
 
@@ -1051,7 +1267,7 @@ Defined in: [either.ts:192](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **tap**\<`P`\>(`callback`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`L`, `R`\>
 
-Defined in: [either.ts:60](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L60)
+Defined in: [either.ts:226](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L226)
 
 #### Type Parameters
 
@@ -1083,7 +1299,7 @@ Defined in: [either.ts:60](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **tapLeft**\<`P`\>(`callback`, ...`parameters`): [`Either`](../../type-aliases/Either.md)\<`L`, `R`\>
 
-Defined in: [either.ts:68](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L68)
+Defined in: [either.ts:242](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L242)
 
 #### Type Parameters
 
@@ -1115,7 +1331,7 @@ Defined in: [either.ts:68](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **throw**(): `R`
 
-Defined in: [either.ts:298](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L298)
+Defined in: [either.ts:359](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L359)
 
 #### Returns
 
@@ -1125,7 +1341,7 @@ Defined in: [either.ts:298](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 #### Throws
 
-- [L](EitherConstructor.md#constructoreitherconstructorl) if current state is Left
+- [L](EitherConstructor.md#l) if current state is Left
 
 #### Inherited from
 
@@ -1137,7 +1353,7 @@ Defined in: [either.ts:298](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **toJSON**(): [`SerializedRight`](../type-aliases/SerializedRight.md)\<`R`\>
 
-Defined in: [either.ts:460](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L460)
+Defined in: [either.ts:537](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L537)
 
 #### Returns
 
@@ -1149,7 +1365,7 @@ Defined in: [either.ts:460](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **unwrap**(`message?`): `R`
 
-Defined in: [either.ts:285](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L285)
+Defined in: [either.ts:334](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L334)
 
 #### Parameters
 
@@ -1183,7 +1399,7 @@ Error message, if either is left. By default "Either state is Left"
 
 > **unwrapOr**\<`T`\>(`value`): `R` \| `T`
 
-Defined in: [either.ts:101](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L101)
+Defined in: [either.ts:322](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L322)
 
 #### Type Parameters
 
@@ -1211,7 +1427,7 @@ Defined in: [either.ts:101](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **unwrapOrElse**\<`T`\>(`fallback`): `R` \| `T`
 
-Defined in: [either.ts:97](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L97)
+Defined in: [either.ts:318](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L318)
 
 #### Type Parameters
 
@@ -1239,7 +1455,7 @@ Defined in: [either.ts:97](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **value**(): `L` \| `R`
 
-Defined in: [either.ts:309](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L309)
+Defined in: [either.ts:370](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L370)
 
 Return value of Either independent if it is Right or Left
 
@@ -1265,7 +1481,7 @@ Return value of Either independent if it is Right or Left
 
 > **zip**\<`A`, `B`\>(`either`): [`Either`](../../type-aliases/Either.md)\<`L` \| `A`, [`Pair`](../../../types/type-aliases/Pair.md)\<`R`, `B`\>\>
 
-Defined in: [either.ts:273](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L273)
+Defined in: [either.ts:340](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L340)
 
 #### Type Parameters
 
@@ -1297,7 +1513,7 @@ Defined in: [either.ts:273](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > `static` **create**\<`R`, `L`\>(`right`): `Right`\<`L`, `R`\>
 
-Defined in: [either.ts:403](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L403)
+Defined in: [either.ts:472](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L472)
 
 #### Type Parameters
 

@@ -8,7 +8,7 @@
 
 > **LegacyMethodDecorator** = (`target`, `property`, `descriptor`) => `void`
 
-Defined in: [either.ts:657](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L657)
+Defined in: [either.ts:734](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L734)
 
 ## Parameters
 

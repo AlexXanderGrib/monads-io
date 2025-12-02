@@ -50,3 +50,15 @@
 - [right](functions/right.md)
 - [wrap](functions/wrap.md)
 - [wrapAsync](functions/wrapAsync.md)
+
+## References
+
+### Err
+
+Renames and re-exports [left](functions/left.md)
+
+***
+
+### Ok
+
+Renames and re-exports [right](functions/right.md)

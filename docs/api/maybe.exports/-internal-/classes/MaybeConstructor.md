@@ -6,7 +6,7 @@
 
 # Class: MaybeConstructor\<Va\>
 
-Defined in: [maybe.ts:50](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L50)
+Defined in: [maybe.ts:47](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L47)
 
 ## Extended by
 
@@ -25,6 +25,8 @@ Defined in: [maybe.ts:50](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 - [`Alternative`](../../../types/interfaces/Alternative.md)\<`Va`\>
 - [`Container`](../../../types/interfaces/Container.md)\<`Va`\>
 - [`Pipe`](../../../types/interfaces/Pipe.md)
+- [`AsyncTap`](../../../types/interfaces/AsyncTap.md)\<`Va`\>
+- [`Zip`](../../../types/interfaces/Zip.md)\<`Va`\>
 
 ## Constructors
 
@@ -44,7 +46,7 @@ Defined in: [maybe.ts:50](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`B`\>
 
-Defined in: [maybe.ts:96](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L96)
+Defined in: [maybe.ts:93](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L93)
 
 ##### Type Parameters
 
@@ -86,7 +88,7 @@ Defined in: [maybe.ts:96](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`B`\>
 
-Defined in: [maybe.ts:101](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L101)
+Defined in: [maybe.ts:98](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L98)
 
 ##### Type Parameters
 
@@ -132,7 +134,7 @@ Defined in: [maybe.ts:101](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **asyncApply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): `Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`B`\>\>
 
-Defined in: [maybe.ts:214](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L214)
+Defined in: [maybe.ts:123](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L123)
 
 ##### Type Parameters
 
@@ -170,7 +172,7 @@ Defined in: [maybe.ts:214](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **asyncApply**\<`A`, `B`, `P`\>(`this`, `map`, ...`parameters`): `Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`B`\>\>
 
-Defined in: [maybe.ts:219](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L219)
+Defined in: [maybe.ts:128](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L128)
 
 ##### Type Parameters
 
@@ -210,7 +212,7 @@ Defined in: [maybe.ts:219](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **asyncChain**\<`T`, `P`\>(`map`, ...`parameters`): `Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`T`\>\>
 
-Defined in: [maybe.ts:193](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L193)
+Defined in: [maybe.ts:165](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L165)
 
 #### Type Parameters
 
@@ -242,7 +244,7 @@ Defined in: [maybe.ts:193](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **asyncMap**\<`T`, `P`\>(`map`, ...`parameters`): `Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`T`\>\>
 
-Defined in: [maybe.ts:201](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L201)
+Defined in: [maybe.ts:79](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L79)
 
 #### Type Parameters
 
@@ -270,11 +272,43 @@ Defined in: [maybe.ts:201](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 ***
 
+### asyncTap()
+
+> **asyncTap**\<`P`\>(`callback`, ...`parameters`): `Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>\>
+
+Defined in: [maybe.ts:213](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L213)
+
+#### Type Parameters
+
+##### P
+
+`P` *extends* [`AnyParameters`](../../../types/type-aliases/AnyParameters.md)
+
+#### Parameters
+
+##### callback
+
+[`Mapper`](../../../types/type-aliases/Mapper.md)\<`Va`, [`MaybePromiseLike`](../../../types/type-aliases/MaybePromiseLike.md)\<`void`\>, `P`\>
+
+##### parameters
+
+...`P`
+
+#### Returns
+
+`Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>\>
+
+#### Implementation of
+
+[`AsyncTap`](../../../types/interfaces/AsyncTap.md).[`asyncTap`](../../../types/interfaces/AsyncTap.md#asynctap)
+
+***
+
 ### await()
 
 > **await**\<`T`\>(`this`): `Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`T`\>\>
 
-Defined in: [maybe.ts:208](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L208)
+Defined in: [maybe.ts:173](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L173)
 
 #### Type Parameters
 
@@ -298,7 +332,7 @@ Defined in: [maybe.ts:208](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **chain**\<`V`, `P`\>(`map`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`V`\>
 
-Defined in: [maybe.ts:132](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L132)
+Defined in: [maybe.ts:158](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L158)
 
 #### Type Parameters
 
@@ -334,7 +368,7 @@ Defined in: [maybe.ts:132](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **default**(`value`): [`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
 
-Defined in: [maybe.ts:139](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L139)
+Defined in: [maybe.ts:185](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L185)
 
 #### Parameters
 
@@ -358,7 +392,7 @@ Defined in: [maybe.ts:139](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **filter**\<`T`\>(`filter`): [`Maybe`](../../type-aliases/Maybe.md)\<`T`\>
 
-Defined in: [maybe.ts:126](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L126)
+Defined in: [maybe.ts:284](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L284)
 
 ##### Type Parameters
 
@@ -380,7 +414,7 @@ Defined in: [maybe.ts:126](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **filter**(`filter`): [`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
 
-Defined in: [maybe.ts:127](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L127)
+Defined in: [maybe.ts:285](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L285)
 
 ##### Parameters
 
@@ -396,9 +430,9 @@ Defined in: [maybe.ts:127](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 ### flatMap()
 
-> **flatMap**\<`T`, `P`\>(`map`, ...`parameters`): `undefined` \| `T`
+> **flatMap**\<`T`, `P`\>(`map`, ...`parameters`): `T` \| `undefined`
 
-Defined in: [maybe.ts:169](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L169)
+Defined in: [maybe.ts:290](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L290)
 
 #### Type Parameters
 
@@ -422,7 +456,7 @@ Defined in: [maybe.ts:169](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 #### Returns
 
-`undefined` \| `T`
+`T` \| `undefined`
 
 ***
 
@@ -430,7 +464,7 @@ Defined in: [maybe.ts:169](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **fold**\<`A`, `B`\>(`mapNone`, `mapJust`): `A` \| `B`
 
-Defined in: [maybe.ts:180](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L180)
+Defined in: [maybe.ts:242](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L242)
 
 #### Type Parameters
 
@@ -464,7 +498,7 @@ Defined in: [maybe.ts:180](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **isJust**\<`T`\>(`predicate`): `this is Just<T>`
 
-Defined in: [maybe.ts:61](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L61)
+Defined in: [maybe.ts:232](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L232)
 
 ##### Type Parameters
 
@@ -486,7 +520,7 @@ Defined in: [maybe.ts:61](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **isJust**(`predicate?`): `this is Just<Va>`
 
-Defined in: [maybe.ts:62](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L62)
+Defined in: [maybe.ts:233](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L233)
 
 ##### Parameters
 
@@ -504,7 +538,7 @@ Defined in: [maybe.ts:62](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **isNone**(): `this is None<Va>`
 
-Defined in: [maybe.ts:67](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L67)
+Defined in: [maybe.ts:238](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L238)
 
 #### Returns
 
@@ -516,7 +550,7 @@ Defined in: [maybe.ts:67](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **join**\<`V`\>(`this`): [`Maybe`](../../type-aliases/Maybe.md)\<`V`\>
 
-Defined in: [maybe.ts:71](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L71)
+Defined in: [maybe.ts:179](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L179)
 
 #### Type Parameters
 
@@ -544,7 +578,7 @@ Defined in: [maybe.ts:71](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **map**\<`V`, `P`\>(`map`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`V`\>
 
-Defined in: [maybe.ts:82](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L82)
+Defined in: [maybe.ts:58](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L58)
 
 #### Type Parameters
 
@@ -576,11 +610,11 @@ Defined in: [maybe.ts:82](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 ***
 
-### mapNullable()
+### mapJust()
 
-> **mapNullable**\<`V`, `P`\>(`map`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`V`\>
+> **mapJust**\<`V`, `P`\>(`map`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`V`\>
 
-Defined in: [maybe.ts:89](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L89)
+Defined in: [maybe.ts:65](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L65)
 
 #### Type Parameters
 
@@ -596,7 +630,7 @@ Defined in: [maybe.ts:89](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 ##### map
 
-[`Mapper`](../../../types/type-aliases/Mapper.md)\<`Va`, `undefined` \| `null` \| `V`, `P`\>
+[`Mapper`](../../../types/type-aliases/Mapper.md)\<`Va`, `V`, `P`\>
 
 ##### parameters
 
@@ -608,11 +642,77 @@ Defined in: [maybe.ts:89](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 ***
 
+### mapNullable()
+
+> **mapNullable**\<`V`, `P`\>(`map`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`V`\>
+
+Defined in: [maybe.ts:72](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L72)
+
+#### Type Parameters
+
+##### V
+
+`V`
+
+##### P
+
+`P` *extends* [`AnyParameters`](../../../types/type-aliases/AnyParameters.md)
+
+#### Parameters
+
+##### map
+
+[`Mapper`](../../../types/type-aliases/Mapper.md)\<`Va`, `V` \| `null` \| `undefined`, `P`\>
+
+##### parameters
+
+...`P`
+
+#### Returns
+
+[`Maybe`](../../type-aliases/Maybe.md)\<`V`\>
+
+***
+
+### match()
+
+> **match**\<`A`, `B`\>(`matcher`): `A` \| `B`
+
+Defined in: [maybe.ts:255](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L255)
+
+#### Type Parameters
+
+##### A
+
+`A`
+
+##### B
+
+`B`
+
+#### Parameters
+
+##### matcher
+
+###### just
+
+(`value`) => `A`
+
+###### none
+
+() => `B`
+
+#### Returns
+
+`A` \| `B`
+
+***
+
 ### or()
 
 > **or**(`x`): [`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
 
-Defined in: [maybe.ts:143](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L143)
+Defined in: [maybe.ts:189](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L189)
 
 #### Parameters
 
@@ -634,7 +734,7 @@ Defined in: [maybe.ts:143](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **orAsync**(`factory`): `Promise`\<[`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>\>
 
-Defined in: [maybe.ts:151](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L151)
+Defined in: [maybe.ts:197](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L197)
 
 #### Parameters
 
@@ -652,7 +752,7 @@ Defined in: [maybe.ts:151](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **orLazy**(`factory`): [`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
 
-Defined in: [maybe.ts:147](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L147)
+Defined in: [maybe.ts:193](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L193)
 
 #### Parameters
 
@@ -670,7 +770,7 @@ Defined in: [maybe.ts:147](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **pipe**\<`V`, `P`\>(`pipe`, ...`parameters`): `V`
 
-Defined in: [maybe.ts:75](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L75)
+Defined in: [maybe.ts:223](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L223)
 
 #### Type Parameters
 
@@ -702,11 +802,33 @@ Defined in: [maybe.ts:75](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 ***
 
+### pure()
+
+> **pure**(`value`): [`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
+
+Defined in: [maybe.ts:89](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L89)
+
+#### Parameters
+
+##### value
+
+`Va`
+
+#### Returns
+
+[`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
+
+#### Implementation of
+
+[`Monad`](../../../types/interfaces/Monad.md).[`pure`](../../../types/interfaces/Monad.md#pure)
+
+***
+
 ### tap()
 
 > **tap**\<`P`\>(`callback`, ...`parameters`): [`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
 
-Defined in: [maybe.ts:161](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L161)
+Defined in: [maybe.ts:205](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L205)
 
 #### Type Parameters
 
@@ -728,13 +850,17 @@ Defined in: [maybe.ts:161](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 [`Maybe`](../../type-aliases/Maybe.md)\<`Va`\>
 
+#### Implementation of
+
+[`AsyncTap`](../../../types/interfaces/AsyncTap.md).[`tap`](../../../types/interfaces/AsyncTap.md#tap)
+
 ***
 
 ### unwrap()
 
 > **unwrap**(`message`): `Va`
 
-Defined in: [maybe.ts:176](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L176)
+Defined in: [maybe.ts:264](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L264)
 
 #### Parameters
 
@@ -756,7 +882,7 @@ Defined in: [maybe.ts:176](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **unwrapOr**\<`T`\>(`value`): `Va` \| `T`
 
-Defined in: [maybe.ts:53](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L53)
+Defined in: [maybe.ts:268](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L268)
 
 #### Type Parameters
 
@@ -784,7 +910,7 @@ Defined in: [maybe.ts:53](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **unwrapOrElse**\<`T`\>(`value`): `Va` \| `T`
 
-Defined in: [maybe.ts:57](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L57)
+Defined in: [maybe.ts:272](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L272)
 
 #### Type Parameters
 
@@ -808,7 +934,7 @@ Defined in: [maybe.ts:57](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **zip**\<`T`\>(`maybe`): [`Maybe`](../../type-aliases/Maybe.md)\<[`Pair`](../../../types/type-aliases/Pair.md)\<`Va`, `T`\>\>
 
-Defined in: [maybe.ts:157](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L157)
+Defined in: [maybe.ts:278](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L278)
 
 #### Type Parameters
 
@@ -825,3 +951,7 @@ Defined in: [maybe.ts:157](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 #### Returns
 
 [`Maybe`](../../type-aliases/Maybe.md)\<[`Pair`](../../../types/type-aliases/Pair.md)\<`Va`, `T`\>\>
+
+#### Implementation of
+
+[`Zip`](../../../types/interfaces/Zip.md).[`zip`](../../../types/interfaces/Zip.md#zip)

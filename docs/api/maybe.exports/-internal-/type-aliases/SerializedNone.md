@@ -8,7 +8,7 @@
 
 > **SerializedNone** = `object`
 
-Defined in: [maybe.ts:286](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L286)
+Defined in: [maybe.ts:350](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L350)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [maybe.ts:286](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **name**: *typeof* [`name`](../variables/name.md)
 
-Defined in: [maybe.ts:286](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L286)
+Defined in: [maybe.ts:350](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L350)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [maybe.ts:286](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **type**: [`None`](../../enumerations/MaybeState.md#none)
 
-Defined in: [maybe.ts:286](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L286)
+Defined in: [maybe.ts:350](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L350)

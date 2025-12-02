@@ -13,7 +13,9 @@ import type {
   Alternative,
   Monad,
   Container,
-  Pipe
+  Pipe,
+  AsyncTap,
+  Zip
 } from "./types";
 
 export const enum MaybeState {
@@ -33,11 +35,6 @@ export function just<T = never>(value: T): Maybe<T> {
 
 export { just as from };
 
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-export interface MaybeOperation<V, T> {
-  maybe(maybe: Maybe<V>): T;
-}
-
 function cast<T>(constructor: MaybeConstructor<T>): Maybe<T> {
   if (isMaybe<T>(constructor)) {
     return constructor;
@@ -48,38 +45,24 @@ function cast<T>(constructor: MaybeConstructor<T>): Maybe<T> {
 }
 
 class MaybeConstructor<Va>
-  implements Monad<Va>, Alternative<Va>, Container<Va>, Pipe
+  implements
+    Monad<Va>,
+    Alternative<Va>,
+    Container<Va>,
+    Pipe,
+    AsyncTap<Va>,
+    Zip<Va>
 {
-  unwrapOr<T>(value: T): Va | T {
-    return this.unwrapOrElse(() => value);
-  }
-
-  unwrapOrElse<T>(value: () => T): Va | T {
-    return this.fold(value, identity);
-  }
-
-  isJust<T extends Va>(predicate: (value: Va) => value is T): this is Just<T>;
-  isJust(predicate?: (value: Va) => boolean): this is Just<Va>;
-  isJust(predicate?: (value: Va) => boolean): this is Just<Va> {
-    return isJust<Va>(this) && (!predicate || predicate(this.value));
-  }
-
-  isNone(): this is None<Va> {
-    return isNone(this);
-  }
-
-  join<V>(this: Maybe<Maybe<V>>): Maybe<V> {
-    return this.chain(identity);
-  }
-
-  pipe<V, P extends AnyParameters>(
-    pipe: Mapper<Maybe<Va>, V, P>,
-    ...parameters: P
-  ): V {
-    return bind(pipe, parameters)(cast(this));
-  }
+  //#region Functor
 
   map<V, P extends AnyParameters>(
+    map: Mapper<Va, V, P>,
+    ...parameters: P
+  ): Maybe<V> {
+    return this.chain(combine(bind(map, parameters), just));
+  }
+
+  mapJust<V, P extends AnyParameters>(
     map: Mapper<Va, V, P>,
     ...parameters: P
   ): Maybe<V> {
@@ -91,6 +74,20 @@ class MaybeConstructor<Va>
     ...parameters: P
   ): Maybe<V> {
     return this.chain(combine(bind(map, parameters), fromNullable));
+  }
+
+  async asyncMap<T, P extends AnyParameters>(
+    map: Mapper<Va, MaybePromiseLike<T>, P>,
+    ...parameters: P
+  ): Promise<Maybe<T>> {
+    return await this.map(map, ...parameters).await();
+  }
+  //#endregion
+
+  //#region Applicative
+
+  pure(value: Va): Maybe<Va> {
+    return just(value);
   }
 
   apply<A, B, P extends AnyParameters>(
@@ -121,94 +118,6 @@ class MaybeConstructor<Va>
         InvalidStateError.Messages.APPLY_SHOULD_BE_FUNCTION
       );
     });
-  }
-
-  filter<T extends Va>(filter: (input: Va) => input is T): Maybe<T>;
-  filter(filter: (input: Va) => boolean): Maybe<Va>;
-  filter(filter: (input: Va) => boolean): Maybe<Va> {
-    return this.chain((value) => (filter(value) ? just(value) : none()));
-  }
-
-  chain<V, P extends AnyParameters>(
-    map: Mapper<Va, Maybe<V>, P>,
-    ...parameters: P
-  ): Maybe<V> {
-    return this.fold<Maybe<V>>(none, bind(map, parameters));
-  }
-
-  default(value: Va): Maybe<Va> {
-    return this.or(just(value));
-  }
-
-  or(x: Maybe<Va>): Maybe<Va> {
-    return this.orLazy(() => x);
-  }
-
-  orLazy(factory: () => Maybe<Va>): Maybe<Va> {
-    return this.fold(factory, () => cast(this));
-  }
-
-  async orAsync(
-    factory: () => MaybePromiseLike<Maybe<Va>>
-  ): Promise<Maybe<Va>> {
-    return await this.fold(factory, () => cast(this));
-  }
-
-  zip<T>(maybe: Maybe<T>): Maybe<Pair<Va, T>> {
-    return this.chain((value) => maybe.map((right) => [value, right]));
-  }
-
-  tap<P extends AnyParameters>(
-    callback: Mapper<Va, void, P>,
-    ...parameters: P
-  ): Maybe<Va> {
-    this.map(callback, ...parameters);
-    return cast(this);
-  }
-
-  flatMap<T, P extends AnyParameters>(
-    map: Mapper<Va, T, P>,
-    ...parameters: P
-  ): T | undefined {
-    return this.fold(noop, bind(map, parameters));
-  }
-
-  unwrap(message: string = UnwrapCustomError.Messages.MAYBE_IS_NONE): Va {
-    return this.fold(() => UnwrapCustomError.inlineThrow(message), identity);
-  }
-
-  fold<A, B = A>(mapNone: Mapper<void, B>, mapJust: Mapper<Va, A>): A | B {
-    if (this.isJust()) {
-      return mapJust(this.value);
-    }
-
-    if (this.isNone()) {
-      return mapNone();
-    }
-
-    /* istanbul ignore next */
-    throw new InvalidStateError();
-  }
-
-  async asyncChain<T, P extends AnyParameters>(
-    map: Mapper<Va, MaybePromiseLike<Maybe<T>>, P>,
-    ...parameters: P
-  ): Promise<Maybe<T>> {
-    const result = await this.map(map, ...parameters).await();
-    return result.join();
-  }
-
-  async asyncMap<T, P extends AnyParameters>(
-    map: Mapper<Va, MaybePromiseLike<T>, P>,
-    ...parameters: P
-  ): Promise<Maybe<T>> {
-    return await this.map(map, ...parameters).await();
-  }
-
-  async await<T>(this: Maybe<MaybePromiseLike<T>>): Promise<Maybe<T>> {
-    return await this.fold<MaybePromiseLike<Maybe<T>>>(none, async (value) =>
-      just(await value)
-    );
   }
 
   asyncApply<A, B, P extends AnyParameters>(
@@ -242,6 +151,148 @@ class MaybeConstructor<Va>
       })
       .await();
   }
+  //#endregion
+
+  //#region Monad
+
+  chain<V, P extends AnyParameters>(
+    map: Mapper<Va, Maybe<V>, P>,
+    ...parameters: P
+  ): Maybe<V> {
+    return this.fold<Maybe<V>>(none, bind(map, parameters));
+  }
+
+  async asyncChain<T, P extends AnyParameters>(
+    map: Mapper<Va, MaybePromiseLike<Maybe<T>>, P>,
+    ...parameters: P
+  ): Promise<Maybe<T>> {
+    const result = await this.map(map, ...parameters).await();
+    return result.join();
+  }
+
+  async await<T>(this: Maybe<MaybePromiseLike<T>>): Promise<Maybe<T>> {
+    return await this.fold<MaybePromiseLike<Maybe<T>>>(none, async (value) =>
+      just(await value)
+    );
+  }
+
+  join<V>(this: Maybe<Maybe<V>>): Maybe<V> {
+    return this.chain(identity);
+  }
+  //#endregion
+
+  //#region Alternative
+  default(value: Va): Maybe<Va> {
+    return this.or(just(value));
+  }
+
+  or(x: Maybe<Va>): Maybe<Va> {
+    return this.orLazy(() => x);
+  }
+
+  orLazy(factory: () => Maybe<Va>): Maybe<Va> {
+    return this.fold(factory, () => cast(this));
+  }
+
+  async orAsync(
+    factory: () => MaybePromiseLike<Maybe<Va>>
+  ): Promise<Maybe<Va>> {
+    return await this.fold(factory, () => cast(this));
+  }
+  //#endregion
+
+  //#region Tap
+  tap<P extends AnyParameters>(
+    callback: Mapper<Va, void, P>,
+    ...parameters: P
+  ): Maybe<Va> {
+    this.map(callback, ...parameters);
+    return cast(this);
+  }
+
+  async asyncTap<P extends AnyParameters>(
+    callback: Mapper<Va, MaybePromiseLike<void>, P>,
+    ...parameters: P
+  ): Promise<Maybe<Va>> {
+    await this.asyncMap(callback, ...parameters);
+    return cast(this);
+  }
+  //#endregion
+
+  // Pipe
+  pipe<V, P extends AnyParameters>(
+    pipe: Mapper<Maybe<Va>, V, P>,
+    ...parameters: P
+  ): V {
+    return bind(pipe, parameters)(cast(this));
+  }
+
+  //#region Matching
+
+  isJust<T extends Va>(predicate: (value: Va) => value is T): this is Just<T>;
+  isJust(predicate?: (value: Va) => boolean): this is Just<Va>;
+  isJust(predicate?: (value: Va) => boolean): this is Just<Va> {
+    return isJust<Va>(this) && (!predicate || predicate(this.value));
+  }
+
+  isNone(): this is None<Va> {
+    return isNone(this);
+  }
+
+  fold<A, B = A>(mapNone: Mapper<void, B>, mapJust: Mapper<Va, A>): A | B {
+    if (this.isJust()) {
+      return mapJust(this.value);
+    }
+
+    if (this.isNone()) {
+      return mapNone();
+    }
+
+    /* istanbul ignore next */
+    throw new InvalidStateError();
+  }
+
+  match<A, B>(matcher: {
+    readonly just: (value: Va) => A;
+    readonly none: () => B;
+  }): A | B {
+    return this.fold(matcher.none, matcher.just);
+  }
+  //#endregion
+
+  //#region Container
+  unwrap(message: string = UnwrapCustomError.Messages.MAYBE_IS_NONE): Va {
+    return this.fold(() => UnwrapCustomError.inlineThrow(message), identity);
+  }
+
+  unwrapOr<T>(value: T): Va | T {
+    return this.unwrapOrElse(() => value);
+  }
+
+  unwrapOrElse<T>(value: () => T): Va | T {
+    return this.fold(value, identity);
+  }
+  //#endregion
+
+  // Zip
+  zip<T>(maybe: Maybe<T>): Maybe<Pair<Va, T>> {
+    return this.chain((value) => maybe.map((right) => [value, right]));
+  }
+
+  // Maybe specific
+
+  filter<T extends Va>(filter: (input: Va) => input is T): Maybe<T>;
+  filter(filter: (input: Va) => boolean): Maybe<Va>;
+  filter(filter: (input: Va) => boolean): Maybe<Va> {
+    return this.chain((value) => (filter(value) ? just(value) : none()));
+  }
+
+  flatMap<T, P extends AnyParameters>(
+    map: Mapper<Va, T, P>,
+    ...parameters: P
+  ): T | undefined {
+    return this.fold(noop, bind(map, parameters));
+  }
 }
 
 Object.freeze(MaybeConstructor);
@@ -270,9 +321,22 @@ class Just<T> extends MaybeConstructor<T> implements SerializedJust<T> {
     return MaybeState.Just;
   }
 
-  private constructor(public readonly value: T) {
+  /**
+   * @deprecated Use {@link getValue} instead;
+   *
+   * @type {T}
+   * @memberof Just
+   */
+  public readonly value: T;
+
+  private constructor(value: T) {
     super();
+    this.value = value;
     Object.freeze(this);
+  }
+
+  getValue(): T {
+    return this.value;
   }
 
   toJSON(): SerializedJust<T> {
@@ -293,6 +357,10 @@ class None<T = unknown> extends MaybeConstructor<T> implements SerializedNone {
 
   get value(): undefined {
     return undefined;
+  }
+
+  getValue(): undefined {
+    return;
   }
 
   get [Symbol.toStringTag](): MaybeState.None {
@@ -393,7 +461,7 @@ export function* iterator<T>(
   let result: Maybe<T>;
 
   while ((result = callback()).isJust()) {
-    yield result.value;
+    yield result.getValue();
   }
 }
 
@@ -403,7 +471,7 @@ export async function* asyncIterator<T>(
   let result: Maybe<MaybePromiseLike<T>>;
 
   while ((result = await callback()).isJust()) {
-    yield await result.value;
+    yield await result.getValue();
   }
 }
 

@@ -20,7 +20,9 @@ import type {
   AsyncMonad,
   Alternative,
   Container,
-  Pipe
+  Pipe,
+  AsyncTap,
+  Zip
 } from "./types";
 
 export const enum EitherType {
@@ -39,11 +41,11 @@ right.void = function rightVoid<L = never>(): Either<L, void> {
   return Right.create<void, L>(undefined);
 };
 
-export { right };
-
-export function left<L = never, R = never>(value: L): Either<L, R> {
+function left<L = never, R = never>(value: L): Either<L, R> {
   return Left.create(value);
 }
+
+export { right, right as Ok, left, left as Err };
 
 function cast<L, R>(constructor: EitherConstructor<L, R>): Either<L, R> {
   if (isEither<L, R>(constructor)) {
@@ -55,57 +57,15 @@ function cast<L, R>(constructor: EitherConstructor<L, R>): Either<L, R> {
 }
 
 class EitherConstructor<L, R>
-  implements AsyncMonad<R>, Alternative<R>, Container<R>, Pipe
+  implements
+    AsyncMonad<R>,
+    Alternative<R>,
+    Container<R>,
+    Pipe,
+    AsyncTap<R>,
+    Zip<R>
 {
-  tap<P extends AnyParameters>(
-    callback: Mapper<R, void, P>,
-    ...parameters: P
-  ): Either<L, R> {
-    this.map(callback, ...parameters);
-    return cast(this);
-  }
-
-  tapLeft<P extends AnyParameters>(
-    callback: Mapper<L, void, P>,
-    ...parameters: P
-  ): Either<L, R> {
-    this.mapLeft(callback, ...parameters);
-    return cast(this);
-  }
-
-  pipe<T, P extends AnyParameters>(
-    pipe: Mapper<Either<L, R>, T, P>,
-    ...parameters: P
-  ): T {
-    return bind(pipe, parameters)(cast(this));
-  }
-
-  isLeft<T extends L>(predicate: (left: L) => left is T): this is Left<T, R>;
-  isLeft(predicate?: (left: L) => boolean): this is Left<L, R>;
-  isLeft(predicate?: (left: L) => boolean): this is Left<L, R> {
-    return isLeft<L, R>(this) && (!predicate || predicate(this.getLeft()));
-  }
-
-  isRight<T extends R>(
-    predicate?: (right: R) => right is T
-  ): this is Right<L, T>;
-  isRight(predicate?: (right: R) => boolean): this is Right<L, R>;
-  isRight(predicate?: (right: R) => boolean): this is Right<L, R> {
-    return isRight<L, R>(this) && (!predicate || predicate(this.getRight()));
-  }
-
-  unwrapOrElse<T>(fallback: (value: L) => T): T | R {
-    return this.fold(fallback, identity);
-  }
-
-  unwrapOr<T>(value: T): T | R {
-    return this.unwrapOrElse(() => value);
-  }
-
-  join<L1, L2, R>(this: Either<L1, Either<L2, R>>): Either<L1 | L2, R> {
-    return this.chain(identity);
-  }
-
+  //#region Functor
   mapLeft<T, P extends AnyParameters>(
     map: Mapper<L, T, P>,
     ...parameters: P
@@ -125,6 +85,23 @@ class EitherConstructor<L, R>
     ...parameters: P
   ): Either<L, T> {
     return this.biMap(identity, bind(map, parameters));
+  }
+
+  biMap<A, B>(mapLeft: Mapper<L, A>, mapRight: Mapper<R, B>): Either<A, B> {
+    return this.fold(combine(mapLeft, left), combine(mapRight, right));
+  }
+
+  async asyncMap<A, B, P extends AnyParameters>(
+    map: Mapper<R, MaybePromiseLike<B>, P>,
+    ...parameters: P
+  ): Promise<Either<A | L, B>> {
+    return await this.map(map, ...parameters).await();
+  }
+  //#endregion
+
+  //#region Applicative
+  pure(value: R): Either<L, R> {
+    return right(value);
   }
 
   apply<A, B, P extends AnyParameters>(
@@ -188,11 +165,9 @@ class EitherConstructor<L, R>
       })
       .await();
   }
+  //#endregion
 
-  swap(): Either<R, L> {
-    return this.fold(right, left);
-  }
-
+  //#region Monad
   chain<A, B, P extends AnyParameters>(
     map: Mapper<R, Either<A, B>, P>,
     ...parameters: P
@@ -207,10 +182,6 @@ class EitherConstructor<L, R>
     return this.fold(bind(map, parameters), right);
   }
 
-  biMap<A, B>(mapLeft: Mapper<L, A>, mapRight: Mapper<R, B>): Either<A, B> {
-    return this.fold(combine(mapLeft, left), combine(mapRight, right));
-  }
-
   async asyncChain<A, B, P extends AnyParameters>(
     map: Mapper<R, MaybePromiseLike<Either<A, B>>, P>,
     ...parameters: P
@@ -219,17 +190,99 @@ class EitherConstructor<L, R>
     return result.join();
   }
 
-  async asyncMap<A, B, P extends AnyParameters>(
-    map: Mapper<R, MaybePromiseLike<B>, P>,
-    ...parameters: P
-  ): Promise<Either<A | L, B>> {
-    return await this.map(map, ...parameters).await();
-  }
   async await<T>(this: Either<L, MaybePromiseLike<T>>): Promise<Either<L, T>> {
     return await this.fold<MaybePromiseLike<Either<L, T>>>(
       left,
       async (value) => right(await value)
     );
+  }
+
+  join<L1, L2, R>(this: Either<L1, Either<L2, R>>): Either<L1 | L2, R> {
+    return this.chain(identity);
+  }
+  //#endregion
+
+  //#region Alternative
+  default(value: R): Either<L, R> {
+    return this.or(right(value));
+  }
+
+  or(x: Either<L, R>): Either<L, R> {
+    return this.orLazy(() => x);
+  }
+
+  orLazy(factory: () => Either<L, R>): Either<L, R> {
+    return this.fold(factory, () => cast(this));
+  }
+
+  async orAsync(
+    factory: () => MaybePromiseLike<Either<L, R>>
+  ): Promise<Either<L, R>> {
+    return await this.fold(factory, () => cast(this));
+  }
+  //#endregion
+
+  //#region Tap
+  tap<P extends AnyParameters>(
+    callback: Mapper<R, void, P>,
+    ...parameters: P
+  ): Either<L, R> {
+    this.map(callback, ...parameters);
+    return cast(this);
+  }
+
+  async asyncTap<P extends AnyParameters>(
+    callback: Mapper<R, MaybePromiseLike<void>, P>,
+    ...parameters: P
+  ): Promise<Either<L, R>> {
+    await this.asyncMap(callback, ...parameters);
+    return cast(this);
+  }
+
+  tapLeft<P extends AnyParameters>(
+    callback: Mapper<L, void, P>,
+    ...parameters: P
+  ): Either<L, R> {
+    this.mapLeft(callback, ...parameters);
+    return cast(this);
+  }
+  //#endregion
+
+  // Pipe
+
+  pipe<T, P extends AnyParameters>(
+    pipe: Mapper<Either<L, R>, T, P>,
+    ...parameters: P
+  ): T {
+    return bind(pipe, parameters)(cast(this));
+  }
+
+  //#region Matching
+
+  isLeft<T extends L>(predicate: (left: L) => left is T): this is Left<T, R>;
+  isLeft(predicate?: (left: L) => boolean): this is Left<L, R>;
+  isLeft(predicate?: (left: L) => boolean): this is Left<L, R> {
+    return isLeft<L, R>(this) && (!predicate || predicate(this.getLeft()));
+  }
+
+  isError<T extends L>(predicate: (left: L) => left is T): this is Left<T, R>;
+  isError(predicate?: (left: L) => boolean): this is Left<L, R>;
+  isError(predicate?: (left: L) => boolean): this is Left<L, R> {
+    return isLeft<L, R>(this) && (!predicate || predicate(this.getLeft()));
+  }
+
+  isRight<T extends R>(
+    predicate?: (right: R) => right is T
+  ): this is Right<L, T>;
+  isRight(predicate?: (right: R) => boolean): this is Right<L, R>;
+  isRight(predicate?: (right: R) => boolean): this is Right<L, R> {
+    return isRight<L, R>(this) && (!predicate || predicate(this.getRight()));
+  }
+
+  isOk<T extends R>(predicate?: (right: R) => right is T): this is Right<L, T>;
+  isOk(predicate?: (right: R) => boolean): this is Right<L, R>;
+  isOk(predicate?: (right: R) => boolean): this is Right<L, R> {
+    return isRight<L, R>(this) && (!predicate || predicate(this.getRight()));
   }
 
   /**
@@ -252,26 +305,22 @@ class EitherConstructor<L, R>
     throw new InvalidStateError();
   }
 
-  default(value: R): Either<L, R> {
-    return this.or(right(value));
+  match<A, B>(matcher: {
+    readonly left: (left: L) => A;
+    readonly right: (value: R) => B;
+  }): A | B {
+    return this.fold(matcher.left, matcher.right);
+  }
+  //#endregion
+
+  //#region Container
+
+  unwrapOrElse<T>(fallback: (value: L) => T): T | R {
+    return this.fold(fallback, identity);
   }
 
-  or(x: Either<L, R>): Either<L, R> {
-    return this.orLazy(() => x);
-  }
-
-  orLazy(factory: () => Either<L, R>): Either<L, R> {
-    return this.fold(factory, () => cast(this));
-  }
-
-  async orAsync(
-    factory: () => MaybePromiseLike<Either<L, R>>
-  ): Promise<Either<L, R>> {
-    return await this.fold(factory, () => cast(this));
-  }
-
-  zip<A, B>(either: Either<A, B>): Either<L | A, Pair<R, B>> {
-    return this.chain((value) => either.map((right) => [value, right]));
+  unwrapOr<T>(value: T): T | R {
+    return this.unwrapOrElse(() => value);
   }
 
   /**
@@ -284,6 +333,18 @@ class EitherConstructor<L, R>
    */
   unwrap(message: string = UnwrapCustomError.Messages.EITHER_IS_LEFT): R {
     return this.fold(() => UnwrapCustomError.inlineThrow(message), identity);
+  }
+  //#endregion
+
+  // Zip
+  zip<A, B>(either: Either<A, B>): Either<L | A, Pair<R, B>> {
+    return this.chain((value) => either.map((right) => [value, right]));
+  }
+
+  // Either specific
+
+  swap(): Either<R, L> {
+    return this.fold(right, left);
   }
 
   async promise(): Promise<R> {
@@ -350,7 +411,15 @@ class Left<L, R> extends EitherConstructor<L, R> implements SerializedLeft<L> {
     return;
   }
 
+  getValue(): undefined {
+    return;
+  }
+
   getLeft(): L {
+    return this.left;
+  }
+
+  getError(): L {
     return this.left;
   }
 
@@ -429,7 +498,15 @@ class Right<L, R>
     return this.right;
   }
 
+  getValue(): R {
+    return this.right;
+  }
+
   getLeft(): undefined {
+    return;
+  }
+
+  getError(): undefined {
     return;
   }
 

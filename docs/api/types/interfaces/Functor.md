@@ -6,10 +6,11 @@
 
 # Interface: Functor\<A\>
 
-Defined in: [types.ts:22](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L22)
+Defined in: [types.ts:22](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L22)
 
 ## Extended by
 
+- [`AsyncFunctor`](AsyncFunctor.md)
 - [`Applicative`](Applicative.md)
 
 ## Type Parameters
@@ -24,7 +25,7 @@ Defined in: [types.ts:22](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **map**\<`B`, `P`\>(`map`, ...`parameters`): `Functor`\<`B`\>
 
-Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L25)
+Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L25)
 
 #### Type Parameters
 

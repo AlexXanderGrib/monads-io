@@ -6,9 +6,9 @@
 
 # Function: aggregateError()
 
-> **aggregateError**\<`T`\>(`values`, `message`): `undefined` \| `AggregateError`
+> **aggregateError**\<`T`\>(`values`, `message`): `AggregateError` \| `undefined`
 
-Defined in: [either.ts:631](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L631)
+Defined in: [either.ts:708](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L708)
 
 ## Type Parameters
 
@@ -24,8 +24,8 @@ Defined in: [either.ts:631](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 ### message
 
-`undefined` | `string` | (`lefts`) => `undefined` \| `string`
+`string` | (`lefts`) => `string` \| `undefined` | `undefined`
 
 ## Returns
 
-`undefined` \| `AggregateError`
+`AggregateError` \| `undefined`

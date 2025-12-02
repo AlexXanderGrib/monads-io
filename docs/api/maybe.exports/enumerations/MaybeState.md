@@ -6,7 +6,7 @@
 
 # Enumeration: MaybeState
 
-Defined in: [maybe.ts:19](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L19)
+Defined in: [maybe.ts:21](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L21)
 
 ## Enumeration Members
 
@@ -14,7 +14,7 @@ Defined in: [maybe.ts:19](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **Just**: `"Just"`
 
-Defined in: [maybe.ts:21](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L21)
+Defined in: [maybe.ts:23](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L23)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [maybe.ts:21](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **None**: `"None"`
 
-Defined in: [maybe.ts:20](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L20)
+Defined in: [maybe.ts:22](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L22)

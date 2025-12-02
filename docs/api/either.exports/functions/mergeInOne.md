@@ -10,7 +10,7 @@
 
 > **mergeInOne**\<`L1`, `R1`\>(`values`): [`Either`](../type-aliases/Either.md)\<`L1`, \[`R1`\]\>
 
-Defined in: [either.ts:539](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L539)
+Defined in: [either.ts:616](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L616)
 
 ### Type Parameters
 
@@ -36,7 +36,7 @@ Defined in: [either.ts:539](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mergeInOne**\<`L1`, `R1`, `L2`, `R2`\>(`values`): [`Either`](../type-aliases/Either.md)\<`L1` \| `L2`, \[`R1`, `R2`\]\>
 
-Defined in: [either.ts:540](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L540)
+Defined in: [either.ts:617](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L617)
 
 ### Type Parameters
 
@@ -70,7 +70,7 @@ Defined in: [either.ts:540](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mergeInOne**\<`L1`, `R1`, `L2`, `R2`, `L3`, `R3`\>(`values`): [`Either`](../type-aliases/Either.md)\<`L1` \| `L2` \| `L3`, \[`R1`, `R2`, `R3`\]\>
 
-Defined in: [either.ts:543](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L543)
+Defined in: [either.ts:620](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L620)
 
 ### Type Parameters
 
@@ -112,7 +112,7 @@ Defined in: [either.ts:543](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mergeInOne**\<`L1`, `R1`, `L2`, `R2`, `L3`, `R3`, `L4`, `R4`\>(`values`): [`Either`](../type-aliases/Either.md)\<`L1` \| `L2` \| `L3` \| `L4`, \[`R1`, `R2`, `R3`, `R4`\]\>
 
-Defined in: [either.ts:546](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L546)
+Defined in: [either.ts:623](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L623)
 
 ### Type Parameters
 
@@ -162,7 +162,7 @@ Defined in: [either.ts:546](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mergeInOne**\<`L1`, `R1`, `L2`, `R2`, `L3`, `R3`, `L4`, `R4`, `L5`, `R5`\>(`values`): [`Either`](../type-aliases/Either.md)\<`L1` \| `L2` \| `L3` \| `L4` \| `L5`, \[`R1`, `R2`, `R3`, `R4`, `R5`\]\>
 
-Defined in: [either.ts:549](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L549)
+Defined in: [either.ts:626](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L626)
 
 ### Type Parameters
 
@@ -220,7 +220,7 @@ Defined in: [either.ts:549](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mergeInOne**\<`L1`, `R1`, `L2`, `R2`, `L3`, `R3`, `L4`, `R4`, `L5`, `R5`, `L6`, `R6`\>(`values`): [`Either`](../type-aliases/Either.md)\<`L1` \| `L2` \| `L3` \| `L4` \| `L5` \| `L6`, \[`R1`, `R2`, `R3`, `R4`, `R5`, `R6`\]\>
 
-Defined in: [either.ts:558](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L558)
+Defined in: [either.ts:635](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L635)
 
 ### Type Parameters
 
@@ -286,7 +286,7 @@ Defined in: [either.ts:558](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **mergeInOne**\<`L`, `R`\>(`values`): [`Either`](../type-aliases/Either.md)\<`L`, `R`[]\>
 
-Defined in: [either.ts:569](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L569)
+Defined in: [either.ts:646](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L646)
 
 ### Type Parameters
 

@@ -3,15 +3,19 @@ import { bind, combine, identity, isWrappedFunction } from "./runtime";
 import type {
   AnyParameters,
   AsyncMonad,
+  AsyncTap,
   Container,
   Mapper,
   MaybePromiseLike,
-  Pipe
+  Pipe,
+  Zip
 } from "./types";
 
 const name = "Identity";
 
-class Identity<T> implements AsyncMonad<T>, Container<T>, Pipe {
+class Identity<T>
+  implements AsyncMonad<T>, Container<T>, AsyncTap<T>, Pipe, Zip<T>
+{
   static from<T = never>(value: T): Identity<T> {
     return new Identity(value);
   }
@@ -26,38 +30,28 @@ class Identity<T> implements AsyncMonad<T>, Container<T>, Pipe {
 
   private constructor(public readonly value: T) {}
 
-  tap<P extends AnyParameters>(
-    callback: Mapper<T, void, P>,
-    ...parameters: P
-  ): Identity<T> {
-    this.map(callback, ...parameters);
-    return this;
-  }
-
-  pipe<A, P extends AnyParameters>(
-    pipe: Mapper<Identity<T>, A, P>,
-    ...parameters: P
-  ): A {
-    return bind(pipe, parameters)(this);
-  }
-
-  unwrapOrElse<X>(fallback: () => X): X | T {
-    return this.fold((value) => value || fallback());
-  }
-
-  unwrapOr<X>(value: X): X | T {
-    return this.unwrapOrElse(() => value);
-  }
-
-  join<A>(this: Identity<Identity<A>>): Identity<A> {
-    return this.chain(identity);
-  }
+  //#region Functor
 
   map<A, P extends AnyParameters>(
     map: Mapper<T, A, P>,
     ...parameters: P
   ): Identity<A> {
     return this.fold(combine(bind(map, parameters), from));
+  }
+
+  async asyncMap<B, P extends AnyParameters>(
+    map: Mapper<T, MaybePromiseLike<B>, P>,
+    ...parameters: P
+  ): Promise<Identity<B>> {
+    return await this.map(map, ...parameters).await();
+  }
+
+  //#endregion
+
+  //#region Applicative
+
+  pure(value: T): Identity<T> {
+    return new Identity(value);
   }
 
   apply<A, B, P extends AnyParameters>(
@@ -122,6 +116,9 @@ class Identity<T> implements AsyncMonad<T>, Container<T>, Pipe {
       .await();
   }
 
+  //#endregion
+
+  //#region Monad
   chain<B, P extends AnyParameters>(
     map: Mapper<T, Identity<B>, P>,
     ...parameters: P
@@ -139,27 +136,75 @@ class Identity<T> implements AsyncMonad<T>, Container<T>, Pipe {
     return result.join();
   }
 
-  async asyncMap<B, P extends AnyParameters>(
-    map: Mapper<T, MaybePromiseLike<B>, P>,
-    ...parameters: P
-  ): Promise<Identity<B>> {
-    return await this.map(map, ...parameters).await();
-  }
   async await<X>(this: Identity<MaybePromiseLike<X>>): Promise<Identity<X>> {
     return await this.fold<MaybePromiseLike<Identity<X>>>(async (value) =>
       from(await value)
     );
   }
 
-  fold<A>(mapper: Mapper<T, A>): A {
-    return mapper(this.value);
+  join<A>(this: Identity<Identity<A>>): Identity<A> {
+    return this.chain(identity);
   }
 
+  //#endregion
+
+  //#region Alternative
+  //#endregion
+
+  //#region Tap
+
+  tap<P extends AnyParameters>(
+    callback: Mapper<T, void, P>,
+    ...parameters: P
+  ): Identity<T> {
+    this.map(callback, ...parameters);
+    return this;
+  }
+
+  async asyncTap<P extends AnyParameters>(
+    callback: Mapper<T, MaybePromiseLike<void>, P>,
+    ...parameters: P
+  ): Promise<Identity<T>> {
+    await this.asyncMap(callback, ...parameters);
+    return this;
+  }
+
+  //#endregion
+
+  // Pipe
+  pipe<A, P extends AnyParameters>(
+    pipe: Mapper<Identity<T>, A, P>,
+    ...parameters: P
+  ): A {
+    return bind(pipe, parameters)(this);
+  }
+
+  //#region Container
+  unwrapOrElse<X>(fallback: () => X): X | T {
+    return this.fold((value) => value || fallback());
+  }
+
+  unwrapOr<X>(value: X): X | T {
+    return this.unwrapOrElse(() => value);
+  }
+
+  unwrap(): T {
+    return this.value;
+  }
+  //#endregion
+
+  // Zip
   zip<A>(either: Identity<A>): Identity<[T, A]> {
     return this.chain((value) => either.map((right) => [value, right]));
   }
 
-  unwrap(): T {
+  // Identity Specific
+
+  fold<A>(mapper: Mapper<T, A>): A {
+    return mapper(this.value);
+  }
+
+  getValue(): T {
     return this.value;
   }
 }

@@ -8,7 +8,7 @@
 
 > **iterator**\<`T`\>(`callback`): `Generator`\<`T`, `void`, `void`\>
 
-Defined in: [maybe.ts:390](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L390)
+Defined in: [maybe.ts:458](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L458)
 
 ## Type Parameters
 

@@ -8,7 +8,7 @@
 
 > **isJust**\<`T`\>(`value`): `value is Just<T>`
 
-Defined in: [maybe.ts:326](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/maybe.ts#L326)
+Defined in: [maybe.ts:394](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/maybe.ts#L394)
 
 ## Type Parameters
 

@@ -6,11 +6,11 @@
 
 # Interface: AsyncMonad\<A\>
 
-Defined in: [types.ts:59](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L59)
+Defined in: [types.ts:81](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L81)
 
 ## Extends
 
-- [`Monad`](Monad.md)\<`A`\>
+- [`Monad`](Monad.md)\<`A`\>.[`AsyncApplicative`](AsyncApplicative.md)\<`A`\>
 
 ## Type Parameters
 
@@ -26,7 +26,7 @@ Defined in: [types.ts:59](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): [`Applicative`](Applicative.md)\<`B`\>
 
-Defined in: [types.ts:35](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L35)
+Defined in: [types.ts:44](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L44)
 
 ##### Type Parameters
 
@@ -68,7 +68,7 @@ Defined in: [types.ts:35](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): [`Applicative`](Applicative.md)\<`B`\>
 
-Defined in: [types.ts:40](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L40)
+Defined in: [types.ts:49](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L49)
 
 ##### Type Parameters
 
@@ -108,11 +108,99 @@ Defined in: [types.ts:40](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 ***
 
+### asyncApply()
+
+#### Call Signature
+
+> **asyncApply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): `Promise`\<[`Applicative`](Applicative.md)\<`B`\>\>
+
+Defined in: [types.ts:57](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L57)
+
+##### Type Parameters
+
+###### A
+
+`A`
+
+###### B
+
+`B`
+
+###### P
+
+`P` *extends* [`AnyParameters`](../type-aliases/AnyParameters.md)
+
+##### Parameters
+
+###### this
+
+[`Applicative`](Applicative.md)\<[`Mapper`](../type-aliases/Mapper.md)\<`A`, [`MaybePromiseLike`](../type-aliases/MaybePromiseLike.md)\<`B`\>, `P`\>\>
+
+###### argument
+
+[`Applicative`](Applicative.md)\<[`MaybePromiseLike`](../type-aliases/MaybePromiseLike.md)\<`A`\>\>
+
+###### parameters
+
+...`P`
+
+##### Returns
+
+`Promise`\<[`Applicative`](Applicative.md)\<`B`\>\>
+
+##### Inherited from
+
+[`AsyncApplicative`](AsyncApplicative.md).[`asyncApply`](AsyncApplicative.md#asyncapply)
+
+#### Call Signature
+
+> **asyncApply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): `Promise`\<[`Applicative`](Applicative.md)\<`B`\>\>
+
+Defined in: [types.ts:62](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L62)
+
+##### Type Parameters
+
+###### A
+
+`A`
+
+###### B
+
+`B`
+
+###### P
+
+`P` *extends* [`AnyParameters`](../type-aliases/AnyParameters.md)
+
+##### Parameters
+
+###### this
+
+[`Applicative`](Applicative.md)\<[`MaybePromiseLike`](../type-aliases/MaybePromiseLike.md)\<`A`\>\>
+
+###### argument
+
+[`Applicative`](Applicative.md)\<[`Mapper`](../type-aliases/Mapper.md)\<`A`, [`MaybePromiseLike`](../type-aliases/MaybePromiseLike.md)\<`B`\>, `P`\>\>
+
+###### parameters
+
+...`P`
+
+##### Returns
+
+`Promise`\<[`Applicative`](Applicative.md)\<`B`\>\>
+
+##### Inherited from
+
+[`AsyncApplicative`](AsyncApplicative.md).[`asyncApply`](AsyncApplicative.md#asyncapply)
+
+***
+
 ### asyncChain()
 
 > **asyncChain**\<`B`, `P`\>(`map`, ...`parameters`): `Promise`\<`AsyncMonad`\<`B`\>\>
 
-Defined in: [types.ts:60](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L60)
+Defined in: [types.ts:82](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L82)
 
 #### Type Parameters
 
@@ -144,7 +232,7 @@ Defined in: [types.ts:60](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **await**\<`A`\>(`this`): `Promise`\<`AsyncMonad`\<`A`\>\>
 
-Defined in: [types.ts:65](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L65)
+Defined in: [types.ts:87](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L87)
 
 #### Type Parameters
 
@@ -168,7 +256,7 @@ Defined in: [types.ts:65](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **chain**\<`B`, `P`\>(`map`, ...`parameters`): [`Monad`](Monad.md)\<`B`\>
 
-Defined in: [types.ts:51](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L51)
+Defined in: [types.ts:73](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L73)
 
 #### Type Parameters
 
@@ -204,7 +292,7 @@ Defined in: [types.ts:51](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **join**\<`A`\>(`this`): [`Monad`](Monad.md)\<`A`\>
 
-Defined in: [types.ts:56](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L56)
+Defined in: [types.ts:78](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L78)
 
 #### Type Parameters
 
@@ -232,7 +320,7 @@ Defined in: [types.ts:56](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **map**\<`B`, `P`\>(`map`, ...`parameters`): [`Functor`](Functor.md)\<`B`\>
 
-Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L25)
+Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L25)
 
 #### Type Parameters
 
@@ -261,3 +349,25 @@ Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 #### Inherited from
 
 [`Monad`](Monad.md).[`map`](Monad.md#map)
+
+***
+
+### pure()
+
+> **pure**(`value`): [`Applicative`](Applicative.md)\<`A`\>
+
+Defined in: [types.ts:39](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L39)
+
+#### Parameters
+
+##### value
+
+`A`
+
+#### Returns
+
+[`Applicative`](Applicative.md)\<`A`\>
+
+#### Inherited from
+
+[`Monad`](Monad.md).[`pure`](Monad.md#pure)

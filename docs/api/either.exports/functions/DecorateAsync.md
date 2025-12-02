@@ -8,7 +8,7 @@
 
 > **DecorateAsync**(): [`ModernMethodDecorator`](../-internal-/type-aliases/ModernMethodDecorator.md)\<`Promise`\<[`Either`](../type-aliases/Either.md)\<`unknown`, `unknown`\>\>\>
 
-Defined in: [either.ts:705](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L705)
+Defined in: [either.ts:782](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L782)
 
 ## Returns
 

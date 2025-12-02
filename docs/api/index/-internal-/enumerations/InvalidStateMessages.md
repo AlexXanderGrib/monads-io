@@ -6,7 +6,7 @@
 
 # Enumeration: InvalidStateMessages
 
-Defined in: [errors.ts:35](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/errors.ts#L35)
+Defined in: [errors.ts:35](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/errors.ts#L35)
 
 ## Enumeration Members
 
@@ -14,7 +14,7 @@ Defined in: [errors.ts:35](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **APPLY\_SHOULD\_BE\_FUNCTION**: `"Some of the arguments should be a function"`
 
-Defined in: [errors.ts:37](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/errors.ts#L37)
+Defined in: [errors.ts:37](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/errors.ts#L37)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [errors.ts:37](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **INVALID\_STATE**: `"Invalid state"`
 
-Defined in: [errors.ts:36](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/errors.ts#L36)
+Defined in: [errors.ts:36](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/errors.ts#L36)

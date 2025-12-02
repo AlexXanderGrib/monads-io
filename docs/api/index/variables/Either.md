@@ -8,7 +8,7 @@
 
 > **Either**: `Readonly`\<[`EitherExports`](../-internal-/type-aliases/EitherExports.md)\>
 
-Defined in: [index.ts:2](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L2)
+Defined in: [index.ts:2](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L2)
 
 ## Deprecated
 

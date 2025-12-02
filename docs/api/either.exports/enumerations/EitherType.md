@@ -6,7 +6,7 @@
 
 # Enumeration: EitherType
 
-Defined in: [either.ts:26](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L26)
+Defined in: [either.ts:28](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L28)
 
 ## Enumeration Members
 
@@ -14,7 +14,7 @@ Defined in: [either.ts:26](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **Left**: `"Left"`
 
-Defined in: [either.ts:27](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L27)
+Defined in: [either.ts:29](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L29)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [either.ts:27](https://github.com/AlexXanderGrib/monads-io/blob/d65e
 
 > **Right**: `"Right"`
 
-Defined in: [either.ts:28](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L28)
+Defined in: [either.ts:30](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L30)

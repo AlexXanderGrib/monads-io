@@ -8,7 +8,7 @@
 
 > **MaybeExports** = `object`
 
-Defined in: [index.ts:68](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L68)
+Defined in: [index.ts:68](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L68)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Defined in: [index.ts:68](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **asyncIterator**: *typeof* [`asyncIterator`](../../../maybe.exports/functions/asyncIterator.md)
 
-Defined in: [index.ts:87](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L87)
+Defined in: [index.ts:87](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L87)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [index.ts:87](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **chain**: *typeof* [`chain`](../../../maybe.exports/functions/chain.md)
 
-Defined in: [index.ts:73](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L73)
+Defined in: [index.ts:73](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L73)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [index.ts:73](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **filterMap**: *typeof* [`filterMap`](../../../maybe.exports/functions/filterMap.md)
 
-Defined in: [index.ts:88](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L88)
+Defined in: [index.ts:88](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L88)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [index.ts:88](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **from**: *typeof* [`just`](../../../maybe.exports/functions/just.md)
 
-Defined in: [index.ts:71](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L71)
+Defined in: [index.ts:71](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L71)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [index.ts:71](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **fromEitherLeft**: *typeof* [`fromEitherLeft`](../../../maybe.exports/functions/fromEitherLeft.md)
 
-Defined in: [index.ts:81](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L81)
+Defined in: [index.ts:81](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L81)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [index.ts:81](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **fromEitherRight**: *typeof* [`fromEitherRight`](../../../maybe.exports/functions/fromEitherRight.md)
 
-Defined in: [index.ts:80](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L80)
+Defined in: [index.ts:80](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L80)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [index.ts:80](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **fromJSON**: *typeof* [`fromJSON`](../../../maybe.exports/functions/fromJSON.md)
 
-Defined in: [index.ts:78](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L78)
+Defined in: [index.ts:78](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L78)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [index.ts:78](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **fromNullable**: *typeof* [`fromNullable`](../../../maybe.exports/functions/fromNullable.md)
 
-Defined in: [index.ts:77](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L77)
+Defined in: [index.ts:77](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L77)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [index.ts:77](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **isJust**: *typeof* [`isJust`](../../../maybe.exports/functions/isJust.md)
 
-Defined in: [index.ts:83](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L83)
+Defined in: [index.ts:83](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L83)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: [index.ts:83](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **isMaybe**: *typeof* [`isMaybe`](../../../maybe.exports/functions/isMaybe.md)
 
-Defined in: [index.ts:79](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L79)
+Defined in: [index.ts:79](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L79)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: [index.ts:79](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **isNone**: *typeof* [`isNone`](../../../maybe.exports/functions/isNone.md)
 
-Defined in: [index.ts:84](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L84)
+Defined in: [index.ts:84](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L84)
 
 ***
 
@@ -104,7 +104,7 @@ Defined in: [index.ts:84](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **iterator**: *typeof* [`iterator`](../../../maybe.exports/functions/iterator.md)
 
-Defined in: [index.ts:86](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L86)
+Defined in: [index.ts:86](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L86)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [index.ts:86](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **just**: *typeof* [`just`](../../../maybe.exports/functions/just.md)
 
-Defined in: [index.ts:69](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L69)
+Defined in: [index.ts:69](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L69)
 
 ***
 
@@ -120,7 +120,7 @@ Defined in: [index.ts:69](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **merge**: *typeof* [`merge`](../../../maybe.exports/functions/merge.md)
 
-Defined in: [index.ts:75](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L75)
+Defined in: [index.ts:75](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L75)
 
 ***
 
@@ -128,4 +128,4 @@ Defined in: [index.ts:75](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **none**: *typeof* [`none`](../../../maybe.exports/functions/none.md)
 
-Defined in: [index.ts:70](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/index.ts#L70)
+Defined in: [index.ts:70](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/index.ts#L70)

@@ -14,10 +14,6 @@
 
 - [MaybeState](enumerations/MaybeState.md)
 
-## Interfaces
-
-- [MaybeOperation](interfaces/MaybeOperation.md)
-
 ## Type Aliases
 
 - [Maybe](type-aliases/Maybe.md)

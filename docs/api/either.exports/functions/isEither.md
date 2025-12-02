@@ -8,7 +8,7 @@
 
 > **isEither**\<`L`, `R`\>(`value`): `value is Either<L, R>`
 
-Defined in: [either.ts:479](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L479)
+Defined in: [either.ts:556](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L556)
 
 ## Type Parameters
 

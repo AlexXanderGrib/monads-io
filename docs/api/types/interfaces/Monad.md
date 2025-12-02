@@ -6,7 +6,7 @@
 
 # Interface: Monad\<A\>
 
-Defined in: [types.ts:47](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L47)
+Defined in: [types.ts:69](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L69)
 
 ## Extends
 
@@ -30,7 +30,7 @@ Defined in: [types.ts:47](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): [`Applicative`](Applicative.md)\<`B`\>
 
-Defined in: [types.ts:35](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L35)
+Defined in: [types.ts:44](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L44)
 
 ##### Type Parameters
 
@@ -72,7 +72,7 @@ Defined in: [types.ts:35](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **apply**\<`A`, `B`, `P`\>(`this`, `argument`, ...`parameters`): [`Applicative`](Applicative.md)\<`B`\>
 
-Defined in: [types.ts:40](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L40)
+Defined in: [types.ts:49](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L49)
 
 ##### Type Parameters
 
@@ -116,7 +116,7 @@ Defined in: [types.ts:40](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **chain**\<`B`, `P`\>(`map`, ...`parameters`): `Monad`\<`B`\>
 
-Defined in: [types.ts:51](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L51)
+Defined in: [types.ts:73](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L73)
 
 #### Type Parameters
 
@@ -148,7 +148,7 @@ Defined in: [types.ts:51](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **join**\<`A`\>(`this`): `Monad`\<`A`\>
 
-Defined in: [types.ts:56](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L56)
+Defined in: [types.ts:78](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L78)
 
 #### Type Parameters
 
@@ -172,7 +172,7 @@ Defined in: [types.ts:56](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **map**\<`B`, `P`\>(`map`, ...`parameters`): [`Functor`](Functor.md)\<`B`\>
 
-Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L25)
+Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L25)
 
 #### Type Parameters
 
@@ -201,3 +201,25 @@ Defined in: [types.ts:25](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 #### Inherited from
 
 [`Applicative`](Applicative.md).[`map`](Applicative.md#map)
+
+***
+
+### pure()
+
+> **pure**(`value`): [`Applicative`](Applicative.md)\<`A`\>
+
+Defined in: [types.ts:39](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L39)
+
+#### Parameters
+
+##### value
+
+`A`
+
+#### Returns
+
+[`Applicative`](Applicative.md)\<`A`\>
+
+#### Inherited from
+
+[`Applicative`](Applicative.md).[`pure`](Applicative.md#pure)

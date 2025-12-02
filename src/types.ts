@@ -28,7 +28,16 @@ export interface Functor<A> {
   ): Functor<B>;
 }
 
+export interface AsyncFunctor<A> extends Functor<A> {
+  asyncMap<B, P extends AnyParameters>(
+    map: Mapper<A, B, P>,
+    ...parameters: P
+  ): Promise<Functor<B>>;
+}
+
 export interface Applicative<A> extends Functor<A> {
+  pure(value: A): Applicative<A>;
+
   // Applicative<A>.apply = (A => B) => Applicative<B>
   // Applicative<A => B>.apply = (A) => Applicative<B>
 
@@ -44,6 +53,19 @@ export interface Applicative<A> extends Functor<A> {
   ): Applicative<B>;
 }
 
+export interface AsyncApplicative<A> extends Applicative<A> {
+  asyncApply<A, B, P extends AnyParameters>(
+    this: Applicative<Mapper<A, MaybePromiseLike<B>, P>>,
+    argument: Applicative<MaybePromiseLike<A>>,
+    ...parameters: P
+  ): Promise<Applicative<B>>;
+  asyncApply<A, B, P extends AnyParameters>(
+    this: Applicative<MaybePromiseLike<A>>,
+    argument: Applicative<Mapper<A, MaybePromiseLike<B>, P>>,
+    ...parameters: P
+  ): Promise<Applicative<B>>;
+}
+
 export interface Monad<A> extends Applicative<A> {
   // Monad<A>.chain = (A => Monad<B>) => Monad<B>
   // Monad<Monad<A>>.join = () => Monad<A>
@@ -56,7 +78,7 @@ export interface Monad<A> extends Applicative<A> {
   join<A>(this: Monad<Monad<A>>): Monad<A>;
 }
 
-export interface AsyncMonad<A> extends Monad<A> {
+export interface AsyncMonad<A> extends Monad<A>, AsyncApplicative<A> {
   asyncChain<B, P extends AnyParameters>(
     map: Mapper<A, MaybePromiseLike<AsyncMonad<B>>, P>,
     ...parameters: P
@@ -75,4 +97,22 @@ export interface Pipe {
     callback: Mapper<Pipe, T, P>,
     ...parameters: P
   ): T;
+}
+
+export interface Zip<T> {
+  zip<A>(other: Zip<A>): Zip<Pair<T, A>>;
+}
+
+export interface Tap<T> {
+  tap<P extends AnyParameters>(
+    callback: Mapper<T, void, P>,
+    ...parameters: P
+  ): Tap<T>;
+}
+
+export interface AsyncTap<T> extends Tap<T> {
+  asyncTap<P extends AnyParameters>(
+    callback: Mapper<T, MaybePromiseLike<void>, P>,
+    ...parameters: P
+  ): Promise<Tap<T>>;
 }

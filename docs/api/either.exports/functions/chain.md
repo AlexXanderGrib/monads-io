@@ -10,7 +10,7 @@
 
 > **chain**\<`L`, `R`, `NR`, `P`\>(`map`, ...`parameters`): (`either`, ...`parameters`) => `Promise`\<[`Either`](../type-aliases/Either.md)\<`L`, `NR`\>\>
 
-Defined in: [either.ts:483](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L483)
+Defined in: [either.ts:560](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L560)
 
 ### Type Parameters
 
@@ -62,7 +62,7 @@ Defined in: [either.ts:483](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **chain**\<`L`, `R`, `NL`, `P`\>(`map`, ...`parameters`): (`either`, ...`parameters`) => `Promise`\<[`Either`](../type-aliases/Either.md)\<`L` \| `NL`, `R`\>\>
 
-Defined in: [either.ts:487](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L487)
+Defined in: [either.ts:564](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L564)
 
 ### Type Parameters
 
@@ -114,7 +114,7 @@ Defined in: [either.ts:487](https://github.com/AlexXanderGrib/monads-io/blob/d65
 
 > **chain**\<`L`, `R`, `NL`, `NR`, `P`\>(`map`, ...`parameters`): (`either`, ...`parameters`) => `Promise`\<[`Either`](../type-aliases/Either.md)\<`L` \| `NL`, `NR`\>\>
 
-Defined in: [either.ts:491](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/either.ts#L491)
+Defined in: [either.ts:568](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/either.ts#L568)
 
 ### Type Parameters
 

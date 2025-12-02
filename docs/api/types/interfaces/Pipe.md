@@ -6,7 +6,7 @@
 
 # Interface: Pipe
 
-Defined in: [types.ts:73](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L73)
+Defined in: [types.ts:95](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L95)
 
 ## Methods
 
@@ -14,7 +14,7 @@ Defined in: [types.ts:73](https://github.com/AlexXanderGrib/monads-io/blob/d65e4
 
 > **pipe**\<`T`, `P`\>(`callback`, ...`parameters`): `T`
 
-Defined in: [types.ts:74](https://github.com/AlexXanderGrib/monads-io/blob/d65e47796764202dffd7314b61c2ea9cedbb26e8/src/types.ts#L74)
+Defined in: [types.ts:96](https://github.com/AlexXanderGrib/monads-io/blob/539512d24e9e376a9329dd6530cffd721322f8b5/src/types.ts#L96)
 
 #### Type Parameters
 
