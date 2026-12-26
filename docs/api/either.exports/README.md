@@ -41,6 +41,7 @@
 - [fromPromiseSettledResult](functions/fromPromiseSettledResult.md)
 - [fromTry](functions/fromTry.md)
 - [fromTryAsync](functions/fromTryAsync.md)
+- [gen](functions/gen.md)
 - [isEither](functions/isEither.md)
 - [isLeft](functions/isLeft.md)
 - [isRight](functions/isRight.md)

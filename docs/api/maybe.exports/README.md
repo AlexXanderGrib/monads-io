@@ -28,6 +28,7 @@
 - [fromEitherRight](functions/fromEitherRight.md)
 - [fromJSON](functions/fromJSON.md)
 - [fromNullable](functions/fromNullable.md)
+- [gen](functions/gen.md)
 - [isJust](functions/isJust.md)
 - [isMaybe](functions/isMaybe.md)
 - [isNone](functions/isNone.md)

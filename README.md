@@ -43,6 +43,53 @@ Huge credit to @JSMonk. This library is based on [`JSMonk/sweet-monads`](https:/
 
 ## Usage
 
+### Compose steps with gen
+
+Use [`Maybe.gen`](./docs/api/maybe.exports/functions/gen.md) or [`Either.gen`](./docs/api/either.exports/functions/gen.md) when later steps need several earlier values. Inside the generator, `yield*` reads a `Just` or `Right`. The first `None` or `Left` stops the computation. Return a plain value and `gen` wraps it once.
+
+```typescript
+import * as M from "monads-io/maybe";
+
+const teams = new Map([["ada", "Analysis"]]);
+
+function badge(account?: string) {
+  return M.gen(function* () {
+    const name = yield* M.fromNullable(account);
+    const team = yield* M.fromNullable(teams.get(name));
+    return `${name} · ${team}`;
+  });
+}
+
+console.log(badge("ada").unwrap()); // => ada · Analysis
+console.log(badge("bob").isNone()); // => true
+```
+
+Use `async function*` for a promise of the result. Mix synchronous steps with `yield* await` for promises of containers. TypeScript combines the error types from each step.
+
+```typescript
+import * as E from "monads-io/either";
+
+async function loadTeam(name: string): Promise<E.Either<"unknown account", string>> {
+  return name === "ada" ? E.right("Analysis") : E.left("unknown account");
+}
+
+function badge(account: string) {
+  return E.gen(async function* () {
+    const name = account.trim();
+    if (!name) return yield* E.left("empty name" as const);
+    const team = yield* await loadTeam(name);
+    return `${name} · ${team}`;
+  });
+}
+
+const result: E.Either<"empty name" | "unknown account", string> = await badge("ada");
+console.log(result.getRight()); // => ada · Analysis
+console.log((await badge("bob")).getLeft()); // => unknown account
+console.log((await badge("")).getLeft()); // => empty name
+```
+
+Both forms run `finally` on early exit. Exceptions and rejected promises propagate. Use `fromTry` or `fromTryAsync` to turn them into a `Left`. The iterator protocol on these containers is designed for `yield*` inside `gen`. For collection processing, use [the Maybe helpers](./docs/api/maybe.exports/README.md).
+
 ### [Either](./docs/api/modules/either.md)
 
 > The Either type represents values with two possibilities: a value of type Either a b is either Left a or Right b.

@@ -100,6 +100,14 @@ Defined in: [index.ts:16](https://github.com/AlexXanderGrib/monads-io/blob/53951
 
 ***
 
+### gen
+
+> **gen**: *typeof* [`gen`](../../../either.exports/functions/gen.md)
+
+Defined in: index.ts:13
+
+***
+
 ### isEither
 
 > **isEither**: *typeof* [`isEither`](../../../either.exports/functions/isEither.md)

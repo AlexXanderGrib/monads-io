@@ -116,6 +116,24 @@ Defined in: [maybe.ts:320](https://github.com/AlexXanderGrib/monads-io/blob/5395
 
 ## Methods
 
+### \[iterator\]()
+
+> **\[iterator\]**(): `Generator`\<[`None`](None.md)\<`never`\>, `T`, `unknown`\>
+
+Defined in: maybe.ts:58
+
+Delegate with `yield* maybe` inside [gen](../../functions/gen.md). Only a None suspends the caller.
+
+#### Returns
+
+`Generator`\<[`None`](None.md)\<`never`\>, `T`, `unknown`\>
+
+#### Inherited from
+
+[`MaybeConstructor`](MaybeConstructor.md).[`[iterator]`](MaybeConstructor.md#iterator)
+
+***
+
 ### apply()
 
 #### Call Signature
