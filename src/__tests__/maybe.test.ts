@@ -135,10 +135,8 @@ describe("Maybe", () => {
   });
 
   test("fromNullable", () => {
-    // eslint-disable-next-line unicorn/no-useless-undefined
     expect(fromNullable(undefined)).toEqual(none());
 
-    // eslint-disable-next-line unicorn/no-null
     expect(fromNullable(null)).toEqual(none());
 
     expect(fromNullable(10)).toEqual(just(10));

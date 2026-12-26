@@ -19,17 +19,20 @@ import type {
   Zip
 } from "./types";
 
-export const enum MaybeState {
+/** Discriminant for a Maybe and its serialized form. */
+export enum MaybeState {
   None = "None",
   Just = "Just"
 }
 
 const name = "Maybe";
 
+/** Represent an absent value. */
 export function none<T = never>(): Maybe<T> {
   return None.create();
 }
 
+/** Wrap a present value, including null or undefined. Also exported as `from`. */
 export function just<T = never>(value: T): Maybe<T> {
   return Just.create(value);
 }
@@ -45,47 +48,51 @@ function cast<T>(constructor: MaybeConstructor<T>): Maybe<T> {
   throw new InvalidStateError();
 }
 
-class MaybeConstructor<Va>
+/** Methods shared by both variants of a Maybe. */
+class MaybeConstructor<Value>
   implements
-    Monad<Va>,
-    Alternative<Va>,
-    Container<Va>,
+    Monad<Value>,
+    Alternative<Value>,
+    Container<Value>,
     Pipe,
-    AsyncTap<Va>,
-    Zip<Va>
+    AsyncTap<Value>,
+    Zip<Value>
 {
   /** Delegate with `yield* maybe` inside {@link gen}. Only a None suspends the caller. */
-  *[Symbol.iterator](): Generator<None<never>, Va, unknown> {
+  *[Symbol.iterator](): Generator<None<never>, Value, unknown> {
     const result = cast(this);
     if (result.isJust()) return result.value;
-    return (yield None.instance) as Va;
+    return (yield None.instance) as Value;
   }
 
   //#region Functor
 
+  /** Apply a function to Just and wrap the result in Just. None skips the function. */
   map<V, P extends AnyParameters>(
-    map: Mapper<Va, V, P>,
+    map: Mapper<Value, V, P>,
     ...parameters: P
   ): Maybe<V> {
     return this.chain(combine(bind(map, parameters), just));
   }
 
+  /** Alias for `map`. */
   mapJust<V, P extends AnyParameters>(
-    map: Mapper<Va, V, P>,
+    map: Mapper<Value, V, P>,
     ...parameters: P
   ): Maybe<V> {
     return this.chain(combine(bind(map, parameters), just));
   }
 
+  /** Transform a Just value and convert a null or undefined result to None. */
   mapNullable<V, P extends AnyParameters>(
-    map: Mapper<Va, V | null | undefined, P>,
+    map: Mapper<Value, V | null | undefined, P>,
     ...parameters: P
   ): Maybe<V> {
     return this.chain(combine(bind(map, parameters), fromNullable));
   }
 
   async asyncMap<T, P extends AnyParameters>(
-    map: Mapper<Va, MaybePromiseLike<T>, P>,
+    map: Mapper<Value, MaybePromiseLike<T>, P>,
     ...parameters: P
   ): Promise<Maybe<T>> {
     return await this.map(map, ...parameters).await();
@@ -94,7 +101,7 @@ class MaybeConstructor<Va>
 
   //#region Applicative
 
-  pure(value: Va): Maybe<Va> {
+  pure(value: Value): Maybe<Value> {
     return just(value);
   }
 
@@ -163,15 +170,17 @@ class MaybeConstructor<Va>
 
   //#region Monad
 
+  /** Apply a Maybe-returning function to Just. None skips the function. */
   chain<V, P extends AnyParameters>(
-    map: Mapper<Va, Maybe<V>, P>,
+    map: Mapper<Value, Maybe<V>, P>,
     ...parameters: P
   ): Maybe<V> {
     return this.fold<Maybe<V>>(none, bind(map, parameters));
   }
 
+  /** Await a Maybe-returning computation for a Just value. */
   async asyncChain<T, P extends AnyParameters>(
-    map: Mapper<Va, MaybePromiseLike<Maybe<T>>, P>,
+    map: Mapper<Value, MaybePromiseLike<Maybe<T>>, P>,
     ...parameters: P
   ): Promise<Maybe<T>> {
     const result = await this.map(map, ...parameters).await();
@@ -184,44 +193,45 @@ class MaybeConstructor<Va>
     );
   }
 
+  /** Flatten one layer of a nested Maybe. */
   join<V>(this: Maybe<Maybe<V>>): Maybe<V> {
     return this.chain(identity);
   }
   //#endregion
 
   //#region Alternative
-  default(value: Va): Maybe<Va> {
+  default(value: Value): Maybe<Value> {
     return this.or(just(value));
   }
 
-  or(x: Maybe<Va>): Maybe<Va> {
-    return this.orLazy(() => x);
+  or(alternative: Maybe<Value>): Maybe<Value> {
+    return this.orLazy(() => alternative);
   }
 
-  orLazy(factory: () => Maybe<Va>): Maybe<Va> {
+  orLazy(factory: () => Maybe<Value>): Maybe<Value> {
     return this.fold(factory, () => cast(this));
   }
 
   async orAsync(
-    factory: () => MaybePromiseLike<Maybe<Va>>
-  ): Promise<Maybe<Va>> {
+    factory: () => MaybePromiseLike<Maybe<Value>>
+  ): Promise<Maybe<Value>> {
     return await this.fold(factory, () => cast(this));
   }
   //#endregion
 
   //#region Tap
   tap<P extends AnyParameters>(
-    callback: Mapper<Va, void, P>,
+    callback: Mapper<Value, void, P>,
     ...parameters: P
-  ): Maybe<Va> {
+  ): Maybe<Value> {
     this.map(callback, ...parameters);
     return cast(this);
   }
 
   async asyncTap<P extends AnyParameters>(
-    callback: Mapper<Va, MaybePromiseLike<void>, P>,
+    callback: Mapper<Value, MaybePromiseLike<void>, P>,
     ...parameters: P
-  ): Promise<Maybe<Va>> {
+  ): Promise<Maybe<Value>> {
     await this.asyncMap(callback, ...parameters);
     return cast(this);
   }
@@ -229,7 +239,7 @@ class MaybeConstructor<Va>
 
   // Pipe
   pipe<V, P extends AnyParameters>(
-    pipe: Mapper<Maybe<Va>, V, P>,
+    pipe: Mapper<Maybe<Value>, V, P>,
     ...parameters: P
   ): V {
     return bind(pipe, parameters)(cast(this));
@@ -237,17 +247,20 @@ class MaybeConstructor<Va>
 
   //#region Matching
 
-  isJust<T extends Va>(predicate: (value: Va) => value is T): this is Just<T>;
-  isJust(predicate?: (value: Va) => boolean): this is Just<Va>;
-  isJust(predicate?: (value: Va) => boolean): this is Just<Va> {
-    return isJust<Va>(this) && (!predicate || predicate(this.value));
+  isJust<T extends Value>(
+    predicate: (value: Value) => value is T
+  ): this is Just<T>;
+  isJust(predicate?: (value: Value) => boolean): this is Just<Value>;
+  isJust(predicate?: (value: Value) => boolean): this is Just<Value> {
+    return isJust<Value>(this) && (!predicate || predicate(this.value));
   }
 
-  isNone(): this is None<Va> {
+  isNone(): this is None<Value> {
     return isNone(this);
   }
 
-  fold<A, B = A>(mapNone: Mapper<void, B>, mapJust: Mapper<Va, A>): A | B {
+  /** Run the first callback on None or the second on Just. */
+  fold<A, B = A>(mapNone: Mapper<void, B>, mapJust: Mapper<Value, A>): A | B {
     if (this.isJust()) {
       return mapJust(this.value);
     }
@@ -260,8 +273,9 @@ class MaybeConstructor<Va>
     throw new InvalidStateError();
   }
 
+  /** Run the handler for the current variant and return its result. */
   match<A, B>(matcher: {
-    readonly just: (value: Va) => A;
+    readonly just: (value: Value) => A;
     readonly none: () => B;
   }): A | B {
     return this.fold(matcher.none, matcher.just);
@@ -269,34 +283,37 @@ class MaybeConstructor<Va>
   //#endregion
 
   //#region Container
-  unwrap(message: string = UnwrapCustomError.Messages.MAYBE_IS_NONE): Va {
+  /** Return the Just value or throw an {@link UnwrapCustomError} on None. */
+  unwrap(message: string = UnwrapCustomError.Messages.MAYBE_IS_NONE): Value {
     return this.fold(() => UnwrapCustomError.inlineThrow(message), identity);
   }
 
-  unwrapOr<T>(value: T): Va | T {
+  /** Return the Just value or the supplied fallback on None. */
+  unwrapOr<T>(value: T): Value | T {
     return this.unwrapOrElse(() => value);
   }
 
-  unwrapOrElse<T>(value: () => T): Va | T {
+  unwrapOrElse<T>(value: () => T): Value | T {
     return this.fold(value, identity);
   }
   //#endregion
 
   // Zip
-  zip<T>(maybe: Maybe<T>): Maybe<Pair<Va, T>> {
+  zip<T>(maybe: Maybe<T>): Maybe<Pair<Value, T>> {
     return this.chain((value) => maybe.map((right) => [value, right]));
   }
 
   // Maybe specific
 
-  filter<T extends Va>(filter: (input: Va) => input is T): Maybe<T>;
-  filter(filter: (input: Va) => boolean): Maybe<Va>;
-  filter(filter: (input: Va) => boolean): Maybe<Va> {
+  filter<T extends Value>(filter: (input: Value) => input is T): Maybe<T>;
+  filter(filter: (input: Value) => boolean): Maybe<Value>;
+  filter(filter: (input: Value) => boolean): Maybe<Value> {
     return this.chain((value) => (filter(value) ? just(value) : none()));
   }
 
+  /** Return the callback result on Just or undefined on None. Use {@link chain} to keep a Maybe. */
   flatMap<T, P extends AnyParameters>(
-    map: Mapper<Va, T, P>,
+    map: Mapper<Value, T, P>,
     ...parameters: P
   ): T | undefined {
     return this.fold(noop, bind(map, parameters));
@@ -330,10 +347,9 @@ class Just<T> extends MaybeConstructor<T> implements SerializedJust<T> {
   }
 
   /**
-   * @deprecated Use {@link getValue} instead;
+   * @deprecated Use {@link getValue} to read the Just value.
    *
    * @type {T}
-   * @memberof Just
    */
   public readonly value: T;
 
@@ -396,7 +412,9 @@ class None<T = unknown> extends MaybeConstructor<T> implements SerializedNone {
 Object.freeze(None);
 Object.freeze(None.prototype);
 
+/** An optional value. {@link Just} holds a value of type `T` and {@link None} represents absence. */
 export type Maybe<T> = Just<T> | None<T>;
+/** The tagged object produced by `Maybe.toJSON()`. */
 export type SerializedMaybe<T> = SerializedJust<T> | SerializedNone;
 
 export const isJust = <T>(value: unknown | Maybe<T>): value is Just<T> =>
@@ -427,6 +445,7 @@ export function gen<T>(
   return runGen(body(), just<T>, isNone);
 }
 
+/** Create an asynchronous function that chains a computation on a Just value. */
 export function chain<A = never, B = never, P extends AnyParameters = []>(
   map: (v: A, ...parameters: P) => MaybePromiseLike<Maybe<B>>,
   ...parameters: P
@@ -435,10 +454,8 @@ export function chain<A = never, B = never, P extends AnyParameters = []>(
 }
 
 /**
- * @template T
- * @param {SerializedMaybe<T>} serialized
- * @throws {DeserializationError} - {@link DeserializationError}
- * @return {Maybe<T>}
+ * Rebuild a Maybe from its serialized form.
+ * @throws A {@link DeserializationError} for an invalid name.
  */
 export function fromJSON<T>(serialized: SerializedMaybe<T>): Maybe<T> {
   if (serialized.name !== name) {
@@ -454,6 +471,7 @@ export function fromJSON<T>(serialized: SerializedMaybe<T>): Maybe<T> {
   return none();
 }
 
+/** Collect Just values in order, returning None if any input is None. */
 export function merge<V1>(values: [Maybe<V1>]): Maybe<[V1]>;
 export function merge<V1, V2>(values: [Maybe<V1>, Maybe<V2>]): Maybe<[V1, V2]>;
 export function merge<V1, V2, V3>(
@@ -477,10 +495,12 @@ export function merge(values: Maybe<unknown>[]): Maybe<unknown> {
   return just([...filterMap(values, identity)]);
 }
 
+/** Return None for null or undefined. Preserve all other values, including zero and false. */
 export function fromNullable<T = never>(value: Nullable<T>): Maybe<T> {
   return value !== null && value !== undefined ? just(value) : none();
 }
 
+/** Yield consecutive Just values until the callback returns None. */
 export function* iterator<T>(
   callback: () => Maybe<T>
 ): Generator<T, void, void> {
@@ -491,6 +511,7 @@ export function* iterator<T>(
   }
 }
 
+/** Await and yield consecutive Just values until the callback returns None. */
 export async function* asyncIterator<T>(
   callback: () => MaybePromiseLike<Maybe<MaybePromiseLike<T>>>
 ): AsyncGenerator<T, void, void> {
@@ -501,6 +522,7 @@ export async function* asyncIterator<T>(
   }
 }
 
+/** Map each input to a Maybe and yield only the Just values. */
 export function* filterMap<A, B>(
   iterable: Iterable<A>,
   filterMap: (value: A, index: number) => Maybe<B>

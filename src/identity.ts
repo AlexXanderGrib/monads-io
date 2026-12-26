@@ -13,6 +13,7 @@ import type {
 
 const name = "Identity";
 
+/** A container that always holds one value. Every transformation runs on that value. */
 class Identity<T>
   implements AsyncMonad<T>, Container<T>, AsyncTap<T>, Pipe, Zip<T>
 {
@@ -32,6 +33,7 @@ class Identity<T>
 
   //#region Functor
 
+  /** Apply a function to the value and wrap the result in Identity. */
   map<A, P extends AnyParameters>(
     map: Mapper<T, A, P>,
     ...parameters: P
@@ -119,6 +121,7 @@ class Identity<T>
   //#endregion
 
   //#region Monad
+  /** Return the Identity produced by the callback. */
   chain<B, P extends AnyParameters>(
     map: Mapper<T, Identity<B>, P>,
     ...parameters: P
@@ -180,22 +183,25 @@ class Identity<T>
   }
 
   //#region Container
+  /** Return the stored value if truthy, otherwise call the fallback. */
   unwrapOrElse<X>(fallback: () => X): X | T {
     return this.fold((value) => value || fallback());
   }
 
+  /** Return the stored value if truthy, otherwise return the fallback. */
   unwrapOr<X>(value: X): X | T {
     return this.unwrapOrElse(() => value);
   }
 
+  /** Return the stored value, including falsy values. */
   unwrap(): T {
     return this.value;
   }
   //#endregion
 
   // Zip
-  zip<A>(either: Identity<A>): Identity<[T, A]> {
-    return this.chain((value) => either.map((right) => [value, right]));
+  zip<A>(other: Identity<A>): Identity<[T, A]> {
+    return this.chain((value) => other.map((right) => [value, right]));
   }
 
   // Identity Specific
@@ -214,19 +220,22 @@ Object.freeze(Identity.prototype);
 
 export { type Identity };
 
+/** Wrap one value in Identity. */
 export const from = Identity.from;
 
 export const isIdentity = <T>(
   value: unknown | Identity<T>
 ): value is Identity<T> => value instanceof Identity;
 
+/** Create an asynchronous function that chains an Identity-returning computation. */
 export function chain<A = never, B = never, P extends AnyParameters = []>(
   map: (value: A, ...parameters: P) => MaybePromiseLike<Identity<B>>,
   ...parameters: P
-): (either: Identity<A>) => Promise<Identity<B>> {
-  return (either) => either.asyncChain(bind(map, parameters));
+): (input: Identity<A>) => Promise<Identity<B>> {
+  return (input) => input.asyncChain(bind(map, parameters));
 }
 
+/** Collect the values of several Identity instances in order. */
 export function merge<V1>(values: [Identity<V1>]): Identity<[V1]>;
 export function merge<V1, V2>(
   values: [Identity<V1>, Identity<V2>]

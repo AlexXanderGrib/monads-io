@@ -26,22 +26,25 @@ import type {
   Zip
 } from "./types";
 
-export const enum EitherType {
+/** Discriminant for an Either and its serialized form. */
+export enum EitherType {
   Left = "Left",
   Right = "Right"
 }
 
 const name = "Either";
 
+/** Create a successful result. Also exported as `Ok` and `from`. */
 function right<L = never, R = never>(right: R): Either<L, R> {
   return Right.create(right);
 }
 
 right.void = function rightVoid<L = never>(): Either<L, void> {
-  // eslint-disable-next-line @typescript-eslint/no-invalid-void-type, unicorn/no-useless-undefined
+  // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
   return Right.create<void, L>(undefined);
 };
 
+/** Create a failed result. Also exported as `Err`. */
 function left<L = never, R = never>(value: L): Either<L, R> {
   return Left.create(value);
 }
@@ -57,6 +60,7 @@ function cast<L, R>(constructor: EitherConstructor<L, R>): Either<L, R> {
   throw new InvalidStateError();
 }
 
+/** Methods shared by both variants of an Either. */
 class EitherConstructor<L, R>
   implements
     AsyncMonad<R>,
@@ -74,6 +78,7 @@ class EitherConstructor<L, R>
   }
 
   //#region Functor
+  /** Transform a Left value, preserving any Right value. */
   mapLeft<T, P extends AnyParameters>(
     map: Mapper<L, T, P>,
     ...parameters: P
@@ -81,6 +86,7 @@ class EitherConstructor<L, R>
     return this.biMap(bind(map, parameters), identity);
   }
 
+  /** Transform a Right value, preserving any Left value. */
   map<T, P extends AnyParameters>(
     map: Mapper<R, T, P>,
     ...parameters: P
@@ -176,6 +182,7 @@ class EitherConstructor<L, R>
   //#endregion
 
   //#region Monad
+  /** Run the next computation on Right. Its error type joins the existing left type. */
   chain<A, B, P extends AnyParameters>(
     map: Mapper<R, Either<A, B>, P>,
     ...parameters: P
@@ -183,6 +190,7 @@ class EitherConstructor<L, R>
     return this.fold(left, bind(map, parameters));
   }
 
+  /** Recover from Left with another Either, preserving any Right value. */
   chainLeft<A, B, P extends AnyParameters>(
     map: Mapper<L, Either<A, B>, P>,
     ...parameters: P
@@ -190,6 +198,7 @@ class EitherConstructor<L, R>
     return this.fold(bind(map, parameters), right);
   }
 
+  /** Await a computation that returns an Either for the Right value. */
   async asyncChain<A, B, P extends AnyParameters>(
     map: Mapper<R, MaybePromiseLike<Either<A, B>>, P>,
     ...parameters: P
@@ -205,6 +214,7 @@ class EitherConstructor<L, R>
     );
   }
 
+  /** Flatten a nested Either, preserving the first Left. */
   join<L1, L2, R>(this: Either<L1, Either<L2, R>>): Either<L1 | L2, R> {
     return this.chain(identity);
   }
@@ -215,8 +225,8 @@ class EitherConstructor<L, R>
     return this.or(right(value));
   }
 
-  or(x: Either<L, R>): Either<L, R> {
-    return this.orLazy(() => x);
+  or(alternative: Either<L, R>): Either<L, R> {
+    return this.orLazy(() => alternative);
   }
 
   orLazy(factory: () => Either<L, R>): Either<L, R> {
@@ -294,11 +304,7 @@ class EitherConstructor<L, R>
   }
 
   /**
-   *
-   * @param {Mapper<L, A>} mapLeft
-   * @param {Mapper<R, B>} mapRight
-   * @return {A|B}
-   * @throws {InvalidStateError} - {@link InvalidStateError} if Either state is neither Left neither Right, this probably should never happen
+   * Run the first callback on Left or the second on Right.
    */
   fold<A, B = A>(mapLeft: Mapper<L, A>, mapRight: Mapper<R, B>): A | B {
     if (this.isLeft()) {
@@ -313,6 +319,7 @@ class EitherConstructor<L, R>
     throw new InvalidStateError();
   }
 
+  /** Run the handler for the current variant and return its result. */
   match<A, B>(matcher: {
     readonly left: (left: L) => A;
     readonly right: (value: R) => B;
@@ -332,12 +339,9 @@ class EitherConstructor<L, R>
   }
 
   /**
-   * @deprecated - **If Left value is Error use {@link throw} instead**
-   *
-   *
-   * @param {string} [message] - Error message, if either is left. By default "Either state is Left"
-   * @return {R} - Right value of Either, if right
-   * @throws {UnwrapCustomError} - {@link UnwrapCustomError} is Left with provided {@link message}
+   * Return the Right value.
+   * @throws An {@link UnwrapCustomError} with the supplied message on Left.
+   * @deprecated Use {@link throw} to throw the original Left value or {@link match} to handle both cases.
    */
   unwrap(message: string = UnwrapCustomError.Messages.EITHER_IS_LEFT): R {
     return this.fold(() => UnwrapCustomError.inlineThrow(message), identity);
@@ -360,20 +364,15 @@ class EitherConstructor<L, R>
   }
 
   /**
-   *
-   * @return {R} - Right value if current state is Right,
-   * @throws {L} - {@link L} if current state is Left
+   * Return the Right value or throw the Left value unchanged.
    */
   throw(): R {
     return this.fold(throwValue, identity);
   }
 
   /**
-   * Return value of Either independent if it is Right or Left
-   *
-   * @deprecated - probably should not be used, please refactor code or use {@link fold}
-   * @see {@link fold}
-   * @return {L|R}
+   * Return the value held by either variant.
+   * @deprecated Use {@link fold} to distinguish the two cases.
    */
   value(): L | R {
     return this.fold(identity, identity);
@@ -399,11 +398,7 @@ class Left<L, R> extends EitherConstructor<L, R> implements SerializedLeft<L> {
   }
 
   /**
-   * @deprecated Should not be used directly, public only for serialization & type check use {@link getLeft}
-   * @see {@link getLeft}
-   *
-   * @type {L}
-   * @memberof Left
+   * @deprecated Use {@link getLeft} to read the Left value.
    */
   public readonly left: L;
 
@@ -432,18 +427,7 @@ class Left<L, R> extends EitherConstructor<L, R> implements SerializedLeft<L> {
   }
 
   /**
-   * Should be used instead of
-   * ```js
-   * return left(result.getLeft())
-   * ```
-   *
-   * Makes types correct without copying
-   *
-   * @template T
-   * @return {Left<L, T>}
-   *
-   * @example
-   * return result.move()
+   * Reuse this Left with a different type for the absent Right value.
    */
   move<T = never>(): Left<L, T> {
     return cast(this) as Left<L, never>;
@@ -482,11 +466,7 @@ class Right<L, R>
   }
 
   /**
-   * @deprecated Should not be used directly, public only for serialization & type check use {@link getRight}
-   * @see {@link getRight}
-   *
-   * @type {R}
-   * @memberof Right
+   * @deprecated Use {@link getRight} to read the Right value.
    */
   public readonly right: R;
 
@@ -519,18 +499,7 @@ class Right<L, R>
   }
 
   /**
-   * Should be used instead of
-   * ```js
-   * return right(result.getRight())
-   * ```
-   *
-   * Makes types correct without copying
-   *
-   * @template T
-   * @return {Right<L, T>}
-   *
-   * @example
-   * return result.move()
+   * Reuse this Right with a different type for the absent Left value.
    */
   move<T = never>(): Right<T, R> {
     return cast(this) as Right<never, R>;
@@ -550,7 +519,9 @@ class Right<L, R>
 Object.freeze(Right);
 Object.freeze(Right.prototype);
 
+/** A {@link Right} containing a success of type `R` or a {@link Left} containing a failure of type `L`. */
 export type Either<L = unknown, R = unknown> = Right<L, R> | Left<L, R>;
+/** The tagged object produced by `Either.toJSON()`. */
 export type SerializedEither<L, R> = SerializedRight<R> | SerializedLeft<L>;
 
 export const isLeft = <L, R>(
@@ -584,6 +555,7 @@ export function gen<L, R>(
   return runGen(body(), right<L, R>, isLeft);
 }
 
+/** Create an asynchronous function that chains a computation on a Right value. */
 export function chain<L, R, NR, P extends AnyParameters>(
   map: (value: R, ...parameters: P) => MaybePromiseLike<Either<never, NR>>,
   ...parameters: P
@@ -610,13 +582,8 @@ export function chain<
 }
 
 /**
- *
- * @template L
- * @template R
- *
- * @throws {DeserializationError} - {@link DeserializationError}
- * @param {SerializedEither<L, R>} serialized
- * @return {Either<L, R>}
+ * Rebuild an Either from its serialized form.
+ * @throws A {@link DeserializationError} for an invalid name or variant.
  */
 export function fromJSON<L, R>(
   serialized: SerializedEither<L, R>
@@ -640,6 +607,7 @@ export function fromJSON<L, R>(
   );
 }
 
+/** Collect all Right values in order or return the first Left. */
 export function mergeInOne<L1, R1>(values: [Either<L1, R1>]): Either<L1, [R1]>;
 export function mergeInOne<L1, R1, L2, R2>(
   values: [Either<L1, R1>, Either<L2, R2>]
@@ -678,6 +646,7 @@ export function mergeInOne(values: Either<unknown, unknown>[]) {
 export const merge = mergeInOne;
 export const from = right;
 
+/** Collect all Right values if every result succeeds, otherwise collect every Left value. */
 export function mergeInMany<L1, R1>(
   values: [Either<L1, R1>]
 ): Either<L1[], [R1]>;
@@ -732,6 +701,7 @@ function allRights<A, B>(array: Either<A, B>[]): array is Right<A, B>[] {
   return array.every((value) => value.isRight());
 }
 
+/** Combine all Left values in an AggregateError. Return undefined when all results are Right. */
 export function aggregateError<T = unknown>(
   values: Either<T, unknown>[],
   message: string | undefined | ((lefts: T[]) => string | undefined)
@@ -756,6 +726,7 @@ function eraseType(value: unknown): any {
   return value;
 }
 
+/** Convert an unknown thrown value or rejection reason into a left value. */
 export type MapCaught<L> = Mapper<unknown, L>;
 
 type LegacyMethodDecorator = (
@@ -818,6 +789,7 @@ export function DecorateAsync(): ModernMethodDecorator<Promise<Either>> {
   };
 }
 
+/** Wrap an Either-returning function so thrown values become Left. */
 export function wrap<L, R, P extends AnyParameters>(
   method: (...parameters: P) => Either<L, R>,
   mapCaught?: MapCaught<L>
@@ -827,6 +799,7 @@ export function wrap<L, R, P extends AnyParameters>(
   };
 }
 
+/** Wrap an Either-returning function so thrown values and rejections become Left. */
 export function wrapAsync<L, R, P extends AnyParameters>(
   method: (...parameters: P) => MaybePromiseLike<Either<L, R>>
 ): (this: any, ...parameters: P) => Promise<Either<L, R>> {
@@ -838,6 +811,7 @@ export function wrapAsync<L, R, P extends AnyParameters>(
   };
 }
 
+/** Run a callback that already returns an Either and convert exceptions to Left. */
 export function catchSync<L = never, R = never>(
   method: () => Either<L, R>,
   mapCaught?: MapCaught<L>
@@ -845,6 +819,7 @@ export function catchSync<L = never, R = never>(
   return fromTry<L, Either<L, R>>(method, mapCaught).join();
 }
 
+/** Await an Either and convert thrown values or rejections to Left. */
 export async function catchAsync<L, R>(
   method: PromiseLike<Either<L, R>> | (() => MaybePromiseLike<Either<L, R>>),
   mapCaught?: MapCaught<L>
@@ -853,6 +828,7 @@ export async function catchAsync<L, R>(
   return caught.join();
 }
 
+/** Map fulfillment to Right and rejection to Left. Supply `mapCaught` to type the failure. */
 export async function fromPromise<L = never, T = never>(
   promise: MaybePromiseLike<T>,
   mapCaught?: MapCaught<L>
@@ -860,6 +836,7 @@ export async function fromPromise<L = never, T = never>(
   return fromTryAsync(() => promise, mapCaught);
 }
 
+/** Run a callback and wrap its result in Right. A thrown value becomes Left via `mapCaught`. */
 export function fromTry<L = never, T = never>(
   callback: () => T,
   mapCaught: MapCaught<L> = eraseType
@@ -871,6 +848,7 @@ export function fromTry<L = never, T = never>(
   }
 }
 
+/** Await a promise or callback result. Map thrown values and rejections to Left via `mapCaught`. */
 export async function fromTryAsync<L = never, R = never>(
   callback: PromiseLike<R> | (() => MaybePromiseLike<R>),
   mapCaught: MapCaught<L> = eraseType
@@ -886,6 +864,7 @@ export async function fromTryAsync<L = never, R = never>(
   }
 }
 
+/** Convert one result of `Promise.allSettled` to Right or Left. */
 export function fromPromiseSettledResult<L = never, T = never>(
   result: PromiseSettledResult<T>
 ): Either<L, T> {

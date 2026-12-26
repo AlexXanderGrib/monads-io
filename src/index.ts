@@ -1,4 +1,10 @@
+/**
+ * Shared functions, error classes and compatibility exports.
+ * @module monads-io
+ */
+
 import * as either from "./either.exports";
+/** A result with a left value of type `L` or a right value of type `R`. */
 export type Either<L, R> = either.Either<L, R>;
 export type SerializedEither<L, R> = either.SerializedEither<L, R>;
 
@@ -29,10 +35,10 @@ type EitherExports = {
   catchAsync: typeof either.catchAsync;
   wrap: typeof either.wrap;
   wrapAsync: typeof either.wrapAsync;
-}
+};
 
 /**
- * @deprecated This is created only for compatibility with old nodejs. This is not tree-shakable. Prefer importing from `monads-io/either`
+ * @deprecated For tree shaking, import individual functions from `monads-io/either`
  */
 export const Either = Object.freeze<EitherExports>({
   merge: either.merge,
@@ -64,6 +70,7 @@ export const Either = Object.freeze<EitherExports>({
 });
 
 import * as maybe from "./maybe.exports";
+/** A value of type `T` that may be absent. */
 export type Maybe<T> = maybe.Maybe<T>;
 export type SerializedMaybe<T> = maybe.SerializedMaybe<T>;
 
@@ -89,10 +96,10 @@ type MaybeExports = {
   iterator: typeof maybe.iterator;
   asyncIterator: typeof maybe.asyncIterator;
   filterMap: typeof maybe.filterMap;
-}
+};
 
 /**
- * @deprecated This is created only for compatibility with old nodejs. This is not tree-shakable. Prefer importing from `monads-io/maybe`
+ * @deprecated For tree shaking, import individual functions from `monads-io/maybe`
  */
 export const Maybe = Object.freeze<MaybeExports>({
   just: maybe.just,
@@ -119,8 +126,10 @@ export const Maybe = Object.freeze<MaybeExports>({
 });
 
 import * as identity from "./identity.exports";
+/** A container for exactly one value of type `T`. */
 export type Identity<T> = identity.Identity<T>;
 
+/** Identity helpers. Import individual functions from `monads-io/identity` for tree shaking. */
 export const Identity = Object.freeze({
   from: identity.from,
   chain: identity.chain,
