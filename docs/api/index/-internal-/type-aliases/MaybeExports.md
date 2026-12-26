@@ -76,6 +76,14 @@ Defined in: [index.ts:77](https://github.com/AlexXanderGrib/monads-io/blob/53951
 
 ***
 
+### gen
+
+> **gen**: *typeof* [`gen`](../../../maybe.exports/functions/gen.md)
+
+Defined in: index.ts:76
+
+***
+
 ### isJust
 
 > **isJust**: *typeof* [`isJust`](../../../maybe.exports/functions/isJust.md)

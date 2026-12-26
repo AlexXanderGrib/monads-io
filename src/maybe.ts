@@ -1,3 +1,4 @@
+import { runGen } from "./gen";
 import {
   DeserializationError,
   InvalidStateError,
@@ -53,6 +54,13 @@ class MaybeConstructor<Va>
     AsyncTap<Va>,
     Zip<Va>
 {
+  /** Delegate with `yield* maybe` inside {@link gen}. Only a None suspends the caller. */
+  *[Symbol.iterator](): Generator<None<never>, Va, unknown> {
+    const result = cast(this);
+    if (result.isJust()) return result.value;
+    return (yield None.instance) as Va;
+  }
+
   //#region Functor
 
   map<V, P extends AnyParameters>(
@@ -400,6 +408,24 @@ export const isNone = <T>(value: unknown | Maybe<T>): value is None<T> =>
 
 export const isMaybe = <T>(value: unknown | Maybe<T>): value is Maybe<T> =>
   isJust(value) || isNone(value);
+
+/**
+ * Compose synchronous steps with `yield* maybe`. Return a plain value for Just.
+ * The first None closes the generator and returns None.
+ */
+export function gen<T>(
+  body: () => Generator<None<never>, T, unknown>
+): Maybe<T>;
+/** Compose asynchronous steps with `yield* await promise` and synchronous steps with `yield* maybe`. */
+export function gen<T>(
+  body: () => AsyncGenerator<None<never>, T, unknown>
+): Promise<Maybe<T>>;
+export function gen<T>(
+  body: () =>
+    Generator<None<never>, T, unknown> | AsyncGenerator<None<never>, T, unknown>
+): Maybe<T> | Promise<Maybe<T>> {
+  return runGen(body(), just<T>, isNone);
+}
 
 export function chain<A = never, B = never, P extends AnyParameters = []>(
   map: (v: A, ...parameters: P) => MaybePromiseLike<Maybe<B>>,

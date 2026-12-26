@@ -10,6 +10,7 @@ type EitherExports = {
   left: typeof either.left;
   right: typeof either.right;
   chain: typeof either.chain;
+  gen: typeof either.gen;
 
   fromPromise: typeof either.fromPromise;
   fromTry: typeof either.fromTry;
@@ -41,6 +42,7 @@ export const Either = Object.freeze<EitherExports>({
   left: either.left,
   right: either.right,
   chain: either.chain,
+  gen: either.gen,
 
   fromPromise: either.fromPromise,
   fromTry: either.fromTry,
@@ -71,6 +73,7 @@ type MaybeExports = {
   from: typeof maybe.from;
 
   chain: typeof maybe.chain;
+  gen: typeof maybe.gen;
 
   merge: typeof maybe.merge;
 
@@ -97,6 +100,7 @@ export const Maybe = Object.freeze<MaybeExports>({
   from: maybe.from,
 
   chain: maybe.chain,
+  gen: maybe.gen,
 
   merge: maybe.merge,
 

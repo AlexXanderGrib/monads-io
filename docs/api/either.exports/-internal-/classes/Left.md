@@ -124,6 +124,24 @@ Defined in: [either.ts:444](https://github.com/AlexXanderGrib/monads-io/blob/539
 
 ## Methods
 
+### \[iterator\]()
+
+> **\[iterator\]**(): `Generator`\<`Left`\<`L`, `never`\>, `R`, `unknown`\>
+
+Defined in: either.ts:70
+
+Delegate with `yield* result` inside [gen](../../functions/gen.md). Only a Left suspends the caller.
+
+#### Returns
+
+`Generator`\<`Left`\<`L`, `never`\>, `R`, `unknown`\>
+
+#### Inherited from
+
+[`EitherConstructor`](EitherConstructor.md).[`[iterator]`](EitherConstructor.md#iterator)
+
+***
+
 ### any()
 
 > **any**\<`T`\>(`this`): `T`

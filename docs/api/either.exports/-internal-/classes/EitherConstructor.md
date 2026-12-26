@@ -44,6 +44,20 @@ Defined in: [either.ts:59](https://github.com/AlexXanderGrib/monads-io/blob/5395
 
 ## Methods
 
+### \[iterator\]()
+
+> **\[iterator\]**(): `Generator`\<[`Left`](Left.md)\<`L`, `never`\>, `R`, `unknown`\>
+
+Defined in: either.ts:70
+
+Delegate with `yield* result` inside [gen](../../functions/gen.md). Only a Left suspends the caller.
+
+#### Returns
+
+`Generator`\<[`Left`](Left.md)\<`L`, `never`\>, `R`, `unknown`\>
+
+***
+
 ### any()
 
 > **any**\<`T`\>(`this`): `T`

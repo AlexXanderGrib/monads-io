@@ -1,3 +1,4 @@
+import { runGen } from "./gen";
 import {
   DecorationError,
   DeserializationError,
@@ -65,6 +66,13 @@ class EitherConstructor<L, R>
     AsyncTap<R>,
     Zip<R>
 {
+  /** Delegate with `yield* result` inside {@link gen}. Only a Left suspends the caller. */
+  *[Symbol.iterator](): Generator<Left<L, never>, R, unknown> {
+    const result = cast(this);
+    if (result.isRight()) return result.right;
+    return (yield result.move<never>()) as R;
+  }
+
   //#region Functor
   mapLeft<T, P extends AnyParameters>(
     map: Mapper<L, T, P>,
@@ -556,6 +564,25 @@ export const isRight = <L, R>(
 export const isEither = <L, R>(
   value: unknown | Either<L, R>
 ): value is Either<L, R> => isLeft(value) || isRight(value);
+
+/**
+ * Compose synchronous steps with `yield* result`. Return a plain value for Right.
+ * The first Left closes the generator and preserves the original failure.
+ */
+export function gen<F extends Left<unknown, never>, R>(
+  body: () => Generator<F, R, unknown>
+): Either<F["left"], R>;
+/** Compose asynchronous steps with `yield* await promise` and synchronous steps with `yield* result`. */
+export function gen<F extends Left<unknown, never>, R>(
+  body: () => AsyncGenerator<F, R, unknown>
+): Promise<Either<F["left"], R>>;
+export function gen<L, R>(
+  body: () =>
+    | Generator<Left<L, never>, R, unknown>
+    | AsyncGenerator<Left<L, never>, R, unknown>
+): Either<L, R> | Promise<Either<L, R>> {
+  return runGen(body(), right<L, R>, isLeft);
+}
 
 export function chain<L, R, NR, P extends AnyParameters>(
   map: (value: R, ...parameters: P) => MaybePromiseLike<Either<never, NR>>,
