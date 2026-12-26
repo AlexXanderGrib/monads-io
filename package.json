@@ -1,17 +1,19 @@
 {
   "name": "monads-io",
-  "version": "4.3.0",
-  "description": "🚀 Efficient Monads for JS: Maybe (Option) and Either (Result), Identity",
+  "version": "4.4.0",
+  "description": "Monads IO for TypeScript and JavaScript. Compose optional values with Maybe, typed results with Either and single values with Identity.",
   "scripts": {
-    "test": "vitest",
-    "build:dist": "rimraf dist && vite build",
+    "test": "vitest run",
+    "test:package": "node scripts/test-package.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && tsc -p tsconfig.build.json",
     "build:docs": "typedoc",
-    "build": "npm run build:dist && npm run build:docs",
     "prepack": "npm run build",
-    "lint": "eslint src/*",
-    "prettify": "prettier --write src/**/*"
+    "lint": "eslint src scripts *.mjs && prettier --check src scripts *.mjs",
+    "prettify": "prettier --write src scripts *.mjs",
+    "check:docs": "typedoc --out node_modules/.cache/monads-io-docs && git diff --no-index -- docs/api node_modules/.cache/monads-io-docs"
   },
-  "packageManager": "npm@11.6.4",
+  "packageManager": "npm@11.16.0",
   "main": "./index.js",
   "module": "./index.mjs",
   "type": "commonjs",
@@ -21,24 +23,24 @@
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "types": "./index.d.ts",
+      "import": "./index.mjs",
       "require": "./index.js",
-      "import": "./index.mjs"
+      "types": "./index.d.ts"
     },
     "./either": {
-      "types": "./either.d.ts",
+      "import": "./either.mjs",
       "require": "./either.js",
-      "import": "./either.mjs"
+      "types": "./either.d.ts"
     },
     "./maybe": {
-      "types": "./maybe.d.ts",
+      "import": "./maybe.mjs",
       "require": "./maybe.js",
-      "import": "./maybe.mjs"
+      "types": "./maybe.d.ts"
     },
     "./identity": {
-      "types": "./identity.d.ts",
+      "import": "./identity.mjs",
       "require": "./identity.js",
-      "import": "./identity.mjs"
+      "types": "./identity.d.ts"
     },
     "./types": {
       "types": "./types.d.ts"
@@ -53,33 +55,38 @@
   },
   "keywords": [
     "monads",
+    "functional-programming",
+    "typescript",
     "either",
     "maybe",
+    "identity",
     "option",
-    "result",
-    "front-end",
-    "backend"
+    "result"
   ],
   "files": [
     "dist/",
-    "src/",
-    "coverage/",
-    "examples/",
+    "favicon.svg",
+    "docs/what-is-monad.md",
+    "docs/api/**/*.md",
+    "src/*.ts",
     "index.js",
     "index.mjs",
     "index.d.ts",
+    "index.d.mts",
     "either.js",
     "either.mjs",
     "either.d.ts",
+    "either.d.mts",
     "identity.js",
     "identity.mjs",
     "identity.d.ts",
+    "identity.d.mts",
     "maybe.js",
     "maybe.mjs",
     "maybe.d.ts",
+    "maybe.d.mts",
     "types.d.ts",
     "README.md",
-    "CHANGELOG.md",
     "CONTRIBUTING.md",
     "LICENSE.txt",
     "SECURITY.md",
@@ -95,22 +102,17 @@
   },
   "homepage": "https://github.com/AlexXanderGrib/monads-io#readme",
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@types/node": "^24.10.1",
-    "@vitest/coverage-v8": "^4.0.15",
-    "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-security": "^3.0.1",
-    "eslint-plugin-unicorn": "^62.0.0",
-    "prettier": "^3.7.3",
-    "rimraf": "^6.1.2",
-    "typedoc": "^0.28.15",
-    "typedoc-plugin-markdown": "^4.9.0",
-    "typedoc-plugin-missing-exports": "^4.1.2",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.48.1",
-    "vite": "^7.2.6",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^4.0.15"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typedoc-plugin-missing-exports": "^4.1.4",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

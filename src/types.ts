@@ -1,3 +1,8 @@
+/**
+ * Type-only imports for generic functions that work with multiple containers.
+ * @module monads-io/types
+ */
+
 /* eslint-disable @typescript-eslint/consistent-type-definitions */
 export type MaybePromise<T> = T | Promise<T>;
 export type MaybePromiseLike<T> = T | PromiseLike<T>;
@@ -14,11 +19,13 @@ export type Mapper<A, B, P extends AnyParameters = []> = (
   ...parameters: P
 ) => B;
 
+/** Provide another container or a default value when the current one has no result. */
 export interface Alternative<T> {
   or(alternative: Alternative<T>): Alternative<T>;
   default(value: T): Alternative<T>;
 }
 
+/** Map a function over a value while preserving its context. */
 export interface Functor<A> {
   // Functor<A>.map = (A => B) => Functor<B>
 
@@ -35,6 +42,7 @@ export interface AsyncFunctor<A> extends Functor<A> {
   ): Promise<Functor<B>>;
 }
 
+/** Wrap a value with `pure` or apply a wrapped function with `apply`. */
 export interface Applicative<A> extends Functor<A> {
   pure(value: A): Applicative<A>;
 
@@ -66,6 +74,7 @@ export interface AsyncApplicative<A> extends Applicative<A> {
   ): Promise<Applicative<B>>;
 }
 
+/** Sequence computations with `chain` and flatten one nested layer with `join`. */
 export interface Monad<A> extends Applicative<A> {
   // Monad<A>.chain = (A => Monad<B>) => Monad<B>
   // Monad<Monad<A>>.join = () => Monad<A>
@@ -87,6 +96,7 @@ export interface AsyncMonad<A> extends Monad<A>, AsyncApplicative<A> {
   await<A>(this: AsyncMonad<MaybePromiseLike<A>>): Promise<AsyncMonad<A>>;
 }
 
+/** Extract a value directly or supply a fallback. */
 export interface Container<A> {
   unwrap(): A;
   unwrapOr<T>(value: T): T | A;
@@ -99,10 +109,12 @@ export interface Pipe {
   ): T;
 }
 
+/** Pair values from two containers. */
 export interface Zip<T> {
   zip<A>(other: Zip<A>): Zip<Pair<T, A>>;
 }
 
+/** Observe a value without replacing the container. */
 export interface Tap<T> {
   tap<P extends AnyParameters>(
     callback: Mapper<T, void, P>,

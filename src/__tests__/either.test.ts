@@ -261,8 +261,8 @@ describe("Either", () => {
       Promise.resolve(11)
     ]);
 
-    const [$left, $right] = results.map(
-      (result): Either<Error, number> => fromPromiseSettledResult(result)
+    const [$left, $right] = results.map((result): Either<Error, number> =>
+      fromPromiseSettledResult(result)
     );
 
     expect($left).toEqual(left(new Error("Test")));

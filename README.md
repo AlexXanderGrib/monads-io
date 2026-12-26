@@ -1,51 +1,20 @@
-# Monads IO
+# <img src="./favicon.svg" width="44" height="44" align="center" alt=""> Monads IO
 
-> 🚀 Efficient Monads for JS: Maybe (Option) and Either (Result)
+[![Tests](https://github.com/AlexXanderGrib/monads-io/actions/workflows/test.yml/badge.svg)](https://github.com/AlexXanderGrib/monads-io/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/monads-io.svg)](https://www.npmjs.com/package/monads-io)
+[![MIT license](https://img.shields.io/npm/l/monads-io.svg)](./LICENSE.txt)
 
-[![Test Status](https://github.com/AlexXanderGrib/monads-io/actions/workflows/test.yml/badge.svg)](https://github.com/AlexXanderGrib/monads-io)
-[![Downloads](https://img.shields.io/npm/dt/monads-io.svg)](https://npmjs.com/package/monads-io)
-[![last commit](https://img.shields.io/github/last-commit/AlexXanderGrib/monads-io.svg)](https://github.com/AlexXanderGrib/monads-io)
-[![codecov](https://img.shields.io/codecov/c/github/AlexXanderGrib/monads-io/main.svg)](https://codecov.io/gh/AlexXanderGrib/monads-io)
-[![GitHub](https://img.shields.io/github/stars/AlexXanderGrib/monads-io.svg)](https://github.com/AlexXanderGrib/monads-io)
-[![monads-io](https://snyk.io/advisor/npm-package/monads-io/badge.svg)](https://snyk.io/advisor/npm-package/monads-io)
-[![Known Vulnerabilities](https://snyk.io/test/npm/monads-io/badge.svg)](https://snyk.io/test/npm/monads-io)
-[![Quality](https://img.shields.io/npms-io/quality-score/monads-io.svg?label=quality%20%28npms.io%29&)](https://npms.io/search?q=monads-io)
-[![npm](https://img.shields.io/npm/v/monads-io.svg)](https://npmjs.com/package/monads-io)
-[![license MIT](https://img.shields.io/npm/l/monads-io.svg)](https://github.com/AlexXanderGrib/monads-io/blob/main/LICENSE.txt)
-[![Size](https://img.shields.io/bundlephobia/minzip/monads-io)](https://bundlephobia.com/package/monads-io)
+Monads IO is a TypeScript and JavaScript library for composing functions that work with optional values, typed results or a single value. It has no runtime dependencies and ships ESM, CommonJS and TypeScript declarations.
 
-## Why use this lib
+[Guide to monads](./docs/what-is-monad.md) · [API reference](./docs/api/README.md) · [Contributing](./CONTRIBUTING.md)
 
-1. **Small** and **Tree-Shakable**. Either - 3kb minified, Maybe - 3kb minified, can be imported separately
-2. **No dependencies**.
-3. **Memory-Efficient**. 8 bytes overhead per instance (only class pointer)
-4. **Tested**. 100% coverage
-5. **Practical**. Just 2 wrappers: Either and Maybe - easy for non-fp people
+```sh
+npm install monads-io
+```
 
-## Credits
+## Compose steps with gen
 
-Huge credit to @JSMonk. This library is based on [`JSMonk/sweet-monads`](https://github.com/JSMonk/sweet-monads)
-
-## Installation
-
-- **Using `npm`**
-  ```shell
-  npm i monads-io
-  ```
-- **Using `Yarn`**
-  ```shell
-  yarn add monads-io
-  ```
-- **Using `pnpm`**
-  ```shell
-  pnpm add monads-io
-  ```
-
-## Usage
-
-### Compose steps with gen
-
-Use [`Maybe.gen`](./docs/api/maybe.exports/functions/gen.md) or [`Either.gen`](./docs/api/either.exports/functions/gen.md) when later steps need several earlier values. Inside the generator, `yield*` reads a `Just` or `Right`. The first `None` or `Left` stops the computation. Return a plain value and `gen` wraps it once.
+Use [`Maybe.gen`](./docs/api/monads-io/maybe/functions/gen.md) or [`Either.gen`](./docs/api/monads-io/either/functions/gen.md) when later steps need several earlier values. Inside the generator, `yield*` reads a `Just` or `Right`. The first `None` or `Left` stops the computation. Return a plain value and `gen` wraps it once.
 
 ```typescript
 import * as M from "monads-io/maybe";
@@ -88,192 +57,97 @@ console.log((await badge("bob")).getLeft()); // => unknown account
 console.log((await badge("")).getLeft()); // => empty name
 ```
 
-Both forms run `finally` on early exit. Exceptions and rejected promises propagate. Use `fromTry` or `fromTryAsync` to turn them into a `Left`. The iterator protocol on these containers is designed for `yield*` inside `gen`. For collection processing, use [the Maybe helpers](./docs/api/maybe.exports/README.md).
+Both forms run `finally` on early exit. Exceptions and rejected promises propagate. Use `fromTry` or `fromTryAsync` to turn them into a `Left`. The iterator protocol on these containers is designed for `yield*` inside `gen`. For collection processing, use [the Maybe helpers](./docs/api/monads-io/maybe/README.md).
 
-### [Either](./docs/api/modules/either.md)
+## Which type fits?
 
-> The Either type represents values with two possibilities: a value of type Either a b is either Left a or Right b.
-> ([source](https://hackage.haskell.org/package/category-extras-0.52.0/docs/Control-Monad-Either.html))
+| If your function can…                     | Use                        | Possible outcomes                                              |
+| ----------------------------------------- | -------------------------- | -------------------------------------------------------------- |
+| Find a record or find nothing             | [`Maybe<T>`](#maybe)       | `Just` holds a value of type `T`, `None` marks absence         |
+| Fail for a reason the caller needs        | [`Either<L, R>`](#either)  | `Left` holds an error of type `L`, `Right` a value of type `R` |
+| Always supply one value for the next step | [`Identity<T>`](#identity) | One wrapped `T`                                                |
 
-1. Makes error path of function strongly typed
-2. Separates errors from exceptions
-3. Minimal memory overhead (see [benchmarks](./benchmarks/))
+### Maybe
 
-<details>
-  <summary>Example (preparing data to render User page)</summary>
+An empty shelf and an unknown product need different labels. `fromNullable` turns only `null` and `undefined` into `None`, so a stock count of zero survives.
 
 ```typescript
-import {
-  Either,
-  fromPromise,
-  fromTryAsync,
-  left,
-  mergeInOne,
-  right
-} from "monads-io/either";
+import { fromNullable } from "monads-io/maybe";
 
-class NetworkError extends Error {}
-class HttpError extends Error {}
-class JsonParsingError extends Error {}
-class NotFoundError extends Error {}
+const stock = new Map([["PEN", 0]]);
 
-type FetchError = NetworkError | HttpError | JsonParsingError;
-
-type ID = string;
-type User = { id: ID; username: string; name: string /* ... */ };
-type Post = { id: ID; userId: User["id"]; body: string /* ... */ };
-
-async function getJson<T>(url: string): Promise<Either<FetchError, T>> {
-  const response = await fromPromise(
-    fetch(`https://jsonplaceholder.typicode.com/${url}`),
-    (cause) => new NetworkError("Unable to connect", { cause })
-  );
-
-  const okResponse = response.chain((response) => {
-    if (response.ok) return right(response);
-
-    return left(
-      new HttpError(
-        `Response status is ${response.status} ${response.statusText}`,
-        { cause: response }
-      )
-    );
-  });
-
-  const json = await okResponse.asyncChain((response) => {
-    return fromTryAsync(
-      async () => (await response.json()) as T,
-      (cause) => new JsonParsingError("Unable to parse JSON", { cause })
-    );
-  });
-
-  return json;
+function label(code?: string) {
+  return fromNullable(code)
+    .map((value) => value.trim().toUpperCase())
+    .chain((key) => fromNullable(stock.get(key)))
+    .map((count) => `${count} in stock`)
+    .unwrapOr("Unknown product");
 }
 
-async function getUserByUsername(username: string) {
-  const users = await getJson<User[]>(`/users?username=${username}`);
+console.log(label(" pen ")); // => 0 in stock
+console.log(label("ink")); // => Unknown product
+```
 
-  return users.chain((users) => {
-    const user = users[0];
+Use `map` when the callback returns a plain value. Use `chain` when the callback returns another `Maybe`. Here the lookup can return `None`, which skips the formatting step. The fallback applies once, at the end.
 
-    if (!user) {
-      return left(new NotFoundError(`User not found`, { cause: { username } }));
-    }
+[Maybe API](./docs/api/monads-io/maybe/README.md) · [Instance methods](./docs/api/monads-io/maybe/Details/classes/MaybeConstructor.md)
 
-    return right(user);
-  });
+### Either
+
+Use `Either` when the caller needs a reason. The left type describes the possible errors. The right type describes a successful result.
+
+```typescript
+import { left, right, type Either } from "monads-io/either";
+
+type PortError = "Expected digits" | "Port out of range";
+
+function parsePort(text: string): Either<PortError, number> {
+  if (!/^\d+$/.test(text)) return left("Expected digits");
+  const port = Number(text);
+  return port >= 1 && port <= 65535 ? right(port) : left("Port out of range");
 }
 
-const getPosts = (userId: string) =>
-  getJson<Post[]>(`/posts?ownerId=${userId}`);
-
-class PageLoadError extends Error {
-  /* ... */
-
-  constructor(public returnStatus: number, message: string, cause?: unknown) {
-    super(message, { cause });
-  }
-}
-
-async function getUserPageData(username: string) {
-  const user = await getUserByUsername(username);
-  const posts = await user.asyncChain((user) => getPosts(user.id));
-
-  return mergeInOne([user, posts])
-    .map(([user, posts]) => ({ user, posts }))
-    .mapLeft((error) => {
-      if (error instanceof NotFoundError) {
-        return new PageLoadError(404, "User not found", error);
-      }
-
-      // error: FetchError
-      console.log("Error fetching data for User Page", error);
-      return new PageLoadError(500, "Internal server error", error);
+function address(text: string) {
+  return parsePort(text)
+    .map((port) => `localhost:${port}`)
+    .match({
+      left: (reason) => `Invalid port — ${reason}`,
+      right: (host) => host
     });
 }
+
+console.log(address("8080")); // => localhost:8080
+console.log(address("0")); // => Invalid port — Port out of range
 ```
 
-</details>
+`map` and `chain` operate on `Right`. Use `mapLeft` to translate a failure, or `match` to handle both outcomes. To convert thrown exceptions or rejected promises into `Left`, use `fromTry` or `fromTryAsync` with an error mapper.
 
-### [Maybe](./docs/api/modules/maybe.md)
+[Either API](./docs/api/monads-io/either/README.md) · [Instance methods](./docs/api/monads-io/either/Details/classes/EitherConstructor.md)
 
-> The Maybe monad represents computations which might "go wrong" by not returning a value.
-> ([source](https://en.wikibooks.org/wiki/Haskell/Understanding_monads/Maybe))
+### Identity
 
-1. Allows to separate empty/present state from undefined
-2. Minimal memory overhead (see [benchmarks](./benchmarks/))
-
-<details>
-  <summary>Example (searching mention target)</summary>
+`Identity` keeps a single value in a pipeline. It runs every transformation, including when the value is zero or an empty string. This is useful when reusing a series of steps that expect a container.
 
 ```typescript
-// Real world example
-// This maybe is not tree-shakable. Used in NodeJS code
-import * as Maybe from "monads-io/maybe";
+import { from } from "monads-io/identity";
 
-export async function getTargets(
-api: TelegramAPI,
-tokens: formattedText,
-{ mentionLimit = 1, message = undefined as message | undefined } = {}
-): Promise<Map<number, chat | undefined>> {
-const mentions = getMentions(tokens).slice(0, mentionLimit);
+const slug = from("  Lambda Calculus  ")
+  .map((title) => title.trim())
+  .map((title) => title.toLowerCase())
+  .map((title) => title.replace(/\s+/g, "-"))
+  .unwrap();
 
-const targets = new Map<number, chat | undefined>();
-let replyTarget: [number, chat | undefined] | undefined;
-const { messagesService, chatsService } = getServices(api);
-
-...
-
-// 1. Get message
-// 2. Get message reply id (0 = no reply)
-// 3. Get reply message by message id
-// 4. Get reply message sender
-// 5. Get his/her profile
-// 6. Set local variable to profile
-
-const reply = await Maybe.fromNullable(message)
-  .filter((message) => message.reply_to_message_id !== 0)
-  .asyncChain((message) =>
-    messagesService.getReply(message.chat_id, message.id)
-  );
-
-const sender = await reply
-  .map(MemberId.fromMessage)
-  .tap(({ memberId }) => {
-    replyTarget = [memberId, undefined];
-  })
-  .asyncChain(({ memberId }) => chatsService.getById(memberId));
-
-sender.tap((sender) => {
-  replyTarget = [sender.id, sender];
-});
-
-...
-
-return replyTarget ? new Map([replyTarget, ...targets]) : targets;
-}
-
+console.log(slug); // => lambda-calculus
 ```
 
-</details>
+[Identity API](./docs/api/monads-io/identity/README.md) · [Instance methods](./docs/api/monads-io/identity/interfaces/Identity.md)
 
-### [Identity](./docs/api/modules/identity.md)
+## Imports
 
-> The Identity monad is a monad that does not embody any computational strategy. It simply applies the bound function to its input without any modification.
-> ([source](https://blog.ploeh.dk/2022/05/16/the-identity-monad/))
+Import each constructor from its subpath. In CommonJS, use `const { just } = require("monads-io/maybe")`. The [package root](./docs/api/monads-io/README.md) exports shared functions and error classes. The original `Maybe`, `Either` and `Identity` objects remain available for compatibility.
 
-Example
+[`monads-io/types`](./docs/api/monads-io/types/README.md) provides types only. For example, use `import type { Mapper } from "monads-io/types"`.
 
-```typescript
-import * as Identity from "monads-io/identity";
+## Credits
 
-// Before
-app.use(express.static(path.resolve(getDirname(import.meta.url), "../public")));
-
-// After
-Identity.from(import.meta.url)
-  .map(getDirname)
-  .map((dir) => path.resolve(dir, "../public"))
-  .map(express.static)
-  .map(app.use);
-```
+Monads IO builds on [JSMonk’s sweet-monads](https://github.com/JSMonk/sweet-monads). Released under the [MIT license](./LICENSE.txt).

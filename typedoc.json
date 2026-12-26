@@ -1,27 +1,20 @@
 {
-  "name": "Package",
+  "name": "Monads IO",
   "out": "./docs/api",
   "entryPoints": [
     "./src/index.ts",
     "./src/either.exports.ts",
     "./src/maybe.exports.ts",
     "./src/identity.exports.ts",
-    "./src/types.ts",
+    "./src/types.ts"
   ],
-  "exclude": [
-    "src/__test__",
-    "**/node_modules/**"
-  ],
-  "externalPattern": [
-    "**/node_modules/**"
-  ],
-  "excludePrivate": false,
-  "hideGenerator": true,
-  "readme": "README.md",
-  "theme": "default",
-  "tsconfig": "./tsconfig.json",
-  "plugin": [
-    "typedoc-plugin-markdown",
-    "typedoc-plugin-missing-exports"
-  ]
+  "readme": "none",
+  "disableSources": true,
+  "excludeExternals": true,
+  "internalModule": "Details",
+  "hidePageHeader": true,
+  "formatWithPrettier": true,
+  "treatWarningsAsErrors": true,
+  "tsconfig": "./tsconfig.build.json",
+  "plugin": ["typedoc-plugin-markdown", "typedoc-plugin-missing-exports"]
 }
